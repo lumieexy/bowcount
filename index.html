@@ -831,7 +831,7 @@ function ini(n){const w=n.trim().split(/\s+/);return (w.length>1&&!/^\d+$/.test(
 function drawMat(map,hl){try{renderLegend()}catch(_){}const r=R(),e=r.eights[S.ei];map=map||e.pos;if(REC.on&&REC.cv)draw3D(map,hl,REC.cv);const v3=!!lib.ui.view3d;mat.style.display=v3?'none':'';$('#mat3d').hidden=!v3;$('#cam3d').hidden=!v3;if(v3){draw3D(map,hl);return}let g='',a='';
  if(!S.playing&&lib.ui.paths&&S.ei>0){const pv=r.eights[S.ei-1].pos;r.athletes.forEach(t=>{const p=pv[t.id],q=map[t.id];if(!p||!q)return;const x1=p.x*MW,y1=p.y*MH,x2=q.x*MW,y2=q.y*MH,d=Math.hypot(x2-x1,y2-y1);if(d<8)return;const ex=x2-(x2-x1)/d*18,ey=y2-(y2-y1)/d*18;g+=`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="11" class="gh" style="--c:${t.color}"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" class="pth" marker-end="url(#arr)"/>`})}
  const sc=mat.clientWidth/(MW+12),tr=sc>0?clamp(13/sc,15,30):15,fs=(tr*.8).toFixed(1);
- const mn=motNow();r.athletes.forEach(t=>{const p=map[t.id];if(!p)return;const h=hl&&hl[t.id],mo=mn&&motion(t,mn.ei,mn.cnt);let it='';if(mo){const sc2=1+Math.min(12,mo.y||0)*.045,tw=mo.tw?.3+.7*Math.abs(Math.cos(mo.tw)):1;it=` transform="rotate(${((mo.rot||0)*180/Math.PI).toFixed(1)}) scale(${(sc2*tw).toFixed(3)} ${sc2.toFixed(3)})"`}a+=`<g class="ath${S.sel.has(t.id)?' sel':''}" data-id="${esc(t.id)}" transform="translate(${(p.x*MW).toFixed(1)} ${(p.y*MH).toFixed(1)})"><circle r="${tr+11}" class="hit"/>${mo&&mo.y>.5?`<ellipse rx="${tr}" ry="${(tr*.45).toFixed(1)}" cy="${(tr*.55).toFixed(1)}" class="msh"/>`:''}<g${it}>${h?`<circle r="${tr+6}" class="hl" style="stroke:${h}"/>`:''}<circle r="${tr}" fill="${t.color}" class="tok"/><text class="ti" dy=".36em" font-size="${fs}" fill="${lum(t.color)>.6?'#0f1730':'#fff'}">${esc(ini(t.name))}</text></g>${lib.ui.names?`<text class="tn" y="${(tr+15).toFixed(1)}" font-size="${Math.max(11,tr*.78).toFixed(1)}">${esc(nmShort(t.name))}</text>`:''}<title>${esc(t.name)} · ${esc(t.role)}${t.group?' · Group '+t.group:''}</title></g>`});
+ const mn=motNow();r.athletes.forEach(t=>{const p=map[t.id];if(!p)return;const h=hl&&hl[t.id],mo=mn&&motion(t,mn.ei,mn.cnt);let it='';if(mo){const sc2=1+Math.min(12,mo.y||0)*.045,tw=mo.tw?.3+.7*Math.abs(Math.cos(mo.tw)):1;it=` transform="rotate(${((mo.r||0)*(mo.hv&&mo.hv[0]?-1:1)*180/Math.PI).toFixed(1)}) scale(${(sc2*tw).toFixed(3)} ${sc2.toFixed(3)})"`}a+=`<g class="ath${S.sel.has(t.id)?' sel':''}" data-id="${esc(t.id)}" transform="translate(${(p.x*MW).toFixed(1)} ${(p.y*MH).toFixed(1)})"><circle r="${tr+11}" class="hit"/>${mo&&mo.y>.5?`<ellipse rx="${tr}" ry="${(tr*.45).toFixed(1)}" cy="${(tr*.55).toFixed(1)}" class="msh"/>`:''}<g${it}>${h?`<circle r="${tr+6}" class="hl" style="stroke:${h}"/>`:''}<circle r="${tr}" fill="${t.color}" class="tok"/><text class="ti" dy=".36em" font-size="${fs}" fill="${lum(t.color)>.6?'#0f1730':'#fff'}">${esc(ini(t.name))}</text></g>${lib.ui.names?`<text class="tn" y="${(tr+15).toFixed(1)}" font-size="${Math.max(11,tr*.78).toFixed(1)}">${esc(nmShort(t.name))}</text>`:''}<title>${esc(t.name)} · ${esc(t.role)}${t.group?' · Group '+t.group:''}</title></g>`});
  if(!S.playing)r.athletes.forEach(t=>{const p=map[t.id];if(!p||!S.sel.has(t.id))return;const lab=`${t.name} · ${t.role}${t.group?' · G'+t.group:''}`,fz=Math.max(12,tr*.8),w=lab.length*fz*.56+fz*1.4,h=fz*1.8,x=clamp(p.x*MW,w/2-4,MW-w/2+4),y=p.y*MH-tr-h/2-6;a+=`<g class="nmtag" transform="translate(${x.toFixed(1)} ${(y<h/2-20?p.y*MH+tr+h/2+6:y).toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" style="stroke:${t.color}"/><text dy=".36em" font-size="${fz.toFixed(1)}">${esc(lab)}</text></g>`});
  $('#ghosts').innerHTML=g;$('#aths').innerHTML=a}
 function svgPt(e){const p=mat.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mat.getScreenCTM().inverse());return {x:q.x/MW,y:q.y/MH}}
@@ -857,18 +857,21 @@ function flyTargets(ei,cnt){const r=R(),lv={},fl=r.athletes.filter(a=>FLY.has(a.
   else if(s.type==='pyramid')fs.forEach(a=>lv[a.id]=/load/i.test(s.name)?1:/dismount|release|down/i.test(s.name)?0:a.role==='Top fly'?2.8:a.role==='Mid tier'?1.2:2);
   else if(s.type==='basket')fs.forEach(a=>{lv[a.id]=0})})}return lv}
 /* ---------- skill animations (jumps, flips, baskets, twists) ---------- */
-const POSE={STAND:{lL:-4,lR:4,kL:1,kR:1,aL:-10,aR:10,ka:1},V:{aL:-150,aR:150},T:{aL:-90,aR:90},TOE:{lL:-85,lR:85,aL:-82,aR:82},PIKE:{lL:84,lR:84,aL:72,aR:72},TUCK:{lL:-30,lR:30,kL:.5,kR:.5,aL:-35,aR:35,ka:.7},HERKIE:{lL:-25,kL:.55,lR:86,aL:-30,aR:170},HURD:{lL:-20,kL:.5,lR:88,aL:-150,aR:150},NINE:{lL:-20,kL:.5,lR:80,aL:-160,aR:100},EAGLE:{lL:-42,lR:42,aL:-140,aR:140},KICK:{lL:-4,lR:150,aL:-140,aR:140},CART:{lL:-38,lR:38,aL:-165,aR:165}};
+const POSE={STAND:{lL:-4,lR:4,kL:1,kR:1,aL:-10,aR:10,ka:1},V:{aL:-150,aR:150},T:{aL:-90,aR:90},TOE:{lL:-85,lR:85,aL:-82,aR:82},PIKE:{lL:84,lR:84,aL:72,aR:72},TUCK:{lL:-30,lR:30,kL:.5,kR:.5,aL:-35,aR:35,ka:.7},HERKIE:{lL:-25,kL:.55,lR:86,aL:-30,aR:170},HURD:{lL:-20,kL:.5,lR:88,aL:-150,aR:150},NINE:{lL:-20,kL:.5,lR:80,aL:-160,aR:100},EAGLE:{lL:-42,lR:42,aL:-140,aR:140},KICK:{lL:-4,lR:150,aL:-140,aR:140},CART:{lL:-38,lR:38,aL:-172,aR:172},HANDS:{lL:-6,lR:6,aL:-176,aR:176},SPLITH:{lL:-30,lR:150,aL:-176,aR:176}};
 const PK=['lL','lR','kL','kR','aL','aR','ka'];
 const mixPose=(n,p)=>{const o={},t=POSE[n]||{};PK.forEach(k=>{const a=POSE.STAND[k],b=t[k]==null?a:t[k];o[k]=a+(b-a)*p});return o};
 const arc=(k,h)=>h*Math.sin(Math.PI*k),sm=k=>k*k*(3-2*k),win=(k,a,b)=>clamp((k-a)/(b-a),0,1),TAU=Math.PI*2;
 const JUMPP=[[/toe touch/i,'TOE'],[/hurdler/i,'HURD'],[/pike/i,'PIKE'],[/herkie/i,'HERKIE'],[/tuck/i,'TUCK'],[/nine/i,'NINE'],[/eagle/i,'EAGLE']];
-const TUM=[[/round off back handspring/i,{T:3,r:-2,y:1.3,p:'V'}],[/cartwheel/i,{T:2,r:1,y:.3,p:'CART'}],[/round off/i,{T:2,r:1,y:.6,p:'V'}],[/back walkover/i,{T:3,r:-1,y:0,p:'CART'}],[/front walkover/i,{T:3,r:1,y:0,p:'CART'}],[/back handspring/i,{T:2,r:-1,y:1.2,p:'V'}],[/double full/i,{T:2.5,r:-1,y:5.5,tw:2,p:'V'}],[/full/i,{T:2,r:-1,y:5,tw:1,p:'V'}],[/layout/i,{T:2,r:-1,y:4.8,p:'V'}],[/punch front|front tuck|front/i,{T:2,r:1,y:4.5,p:'TUCK'}],[/tuck/i,{T:2,r:-1,y:4.5,p:'TUCK'}],[/whip/i,{T:2,r:-1,y:2.6,p:'V'}],[/flip|salto|aerial/i,{T:2,r:-1,y:4,p:'TUCK'}]];
+const BK=[0,-1],FR=[0,1],SIDE=[-1,0];
+const TUM=[[/round off back handspring/i,{T:3.2,rob:1}],[/cartwheel/i,{T:2,r:1,hv:SIDE,y:0,p:'CART',hands:1}],[/round off/i,{T:2,r:1,hv:SIDE,y:0,p:'HANDS',hands:1}],[/back walkover/i,{T:3,r:1,hv:BK,y:0,p:'SPLITH',hands:1}],[/front walkover/i,{T:3,r:1,hv:FR,y:0,p:'SPLITH',hands:1}],[/back handspring/i,{T:2,r:1,hv:BK,y:0,p:'HANDS',hands:1}],[/double full/i,{T:2.5,r:1,hv:BK,y:5.5,tw:2,p:'V'}],[/full/i,{T:2,r:1,hv:BK,y:5,tw:1,p:'V'}],[/layout/i,{T:2,r:1,hv:BK,y:4.8,p:'V'}],[/punch front|front tuck|front/i,{T:2,r:1,hv:FR,y:4.5,p:'TUCK'}],[/tuck/i,{T:2,r:1,hv:BK,y:4.5,p:'TUCK'}],[/whip/i,{T:2,r:1,hv:BK,y:2.6,p:'V'}],[/flip|salto|aerial/i,{T:2,r:1,hv:BK,y:4,p:'TUCK'}]];
+
 const jumpPose=n=>{for(const [re,v] of JUMPP)if(re.test(n))return v;return 'V'};
 function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.role);
- if(s.type==='jump'){if(/back handspring|bhs/i.test(n)){const jp=jumpPose(n);return {T:Math.max(d,3),f:k=>{if(k<.45){const q=k/.45;return {y:arc(q,3),pose:mixPose(jp,Math.sin(Math.PI*q)**.6)}}const q=(k-.45)/.55;return {y:arc(q,1.2),rot:-TAU*sm(q),pose:mixPose('V',1)}}}}
+ if(s.type==='jump'){if(/back handspring|bhs/i.test(n)){const jp=jumpPose(n);return {T:Math.max(d,3),f:k=>{if(k<.45){const q=k/.45;return {y:arc(q,3),pose:mixPose(jp,Math.sin(Math.PI*q)**.6)}}const q=(k-.45)/.55;return {r:TAU*sm(q),hv:BK,pose:mixPose('HANDS',1)}}}}
   const jp=jumpPose(n);return {T:Math.max(d,1.5),f:k=>({y:arc(k,3),pose:mixPose(jp,Math.sin(Math.PI*k)**.6)})}}
- if(s.type==='tumble'){let m={T:2,r:-1,y:3,p:'TUCK'};for(const [re,v] of TUM)if(re.test(n)){m=v;break}
-  return {T:Math.max(d,m.T),f:k=>{const y=arc(k,m.y);return {y,rot:m.r*TAU*sm(k),tw:(m.tw||0)*TAU*sm(win(k,.15,.85)),pose:mixPose(m.p,Math.sin(Math.PI*k)**(m.p==='TUCK'?1:.5)),hands:m.y<1.5}}}}
+ if(s.type==='tumble'){let m={T:2,r:1,hv:BK,y:3,p:'TUCK'};for(const [re,v] of TUM)if(re.test(n)){m=v;break}
+  if(m.rob)return {T:Math.max(d,m.T),f:k=>{if(k<.42){const q=k/.42;return {r:TAU*sm(q),hv:SIDE,pose:mixPose('HANDS',Math.sin(Math.PI*q)**.4),hands:1}}const q=(k-.42)/.58;return {r:TAU*sm(q),hv:BK,pose:mixPose('HANDS',Math.sin(Math.PI*q)**.4),hands:1}}};
+  return {T:Math.max(d,m.T),f:k=>({y:arc(k,m.y),r:m.r*TAU*sm(k),hv:m.hv,tw:(m.tw||0)*TAU*sm(win(k,.15,.85)),pose:mixPose(m.p,Math.sin(Math.PI*k)**(m.p==='TUCK'?1:.4)),hands:m.hands})}}
  if(s.type==='basket'){if(!fly)return {T:Math.max(d,3),f:k=>({y:0,pose:mixPose('V',k<.15?0:k<.35?(k-.15)/.2:k<.8?1:(1-k)/.2),dip:k<.2?Math.sin(Math.PI*k/.2):0})};
   const kick=/kick/i.test(n),tw=/double/i.test(n)?2:/full|single/i.test(n)?1:0,ball=/ball/i.test(n),jp=/toe touch/i.test(n)?'TOE':/pike/i.test(n)?'PIKE':ball?'EAGLE':'V';
   return {T:Math.max(d,3),f:k=>{const y=arc(k,10.5);let pose;
@@ -878,13 +881,13 @@ function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.rol
    return {y,tw:tw*TAU*sm(win(k,kick?.48:.2,kick?.88:.8)),pose}}}}
  if(!fly)return null;
  if(s.type==='dismount'){const tw=/double/i.test(n)?2:/full/i.test(n)?1:0;
-  if(/cradle/i.test(n))return {T:Math.max(d,2),f:k=>({rot:-1.3*Math.sin(Math.PI*k),pose:mixPose('PIKE',Math.sin(Math.PI*k)*.7)})};
+  if(/cradle/i.test(n))return {T:Math.max(d,2),f:k=>({r:1.3*Math.sin(Math.PI*k),hv:BK,pose:mixPose('PIKE',Math.sin(Math.PI*k)*.7)})};
   if(/pop/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,1.2),pose:mixPose('V',Math.sin(Math.PI*k))})};
   if(tw)return {T:Math.max(d,2),f:k=>({tw:tw*TAU*sm(k),pose:mixPose('V',Math.sin(Math.PI*k)*.6)})};return null}
  if(s.type==='mount'){const tw=/double up/i.test(n)?2:/full up/i.test(n)?1:0;
   if(tw)return {T:Math.max(d,2),f:k=>({tw:tw*TAU*sm(win(k,.1,.9)),pose:mixPose('V',Math.sin(Math.PI*k)*.6)})};
   if(/ball up/i.test(n))return {T:Math.max(d,2),f:k=>({pose:mixPose('TUCK',Math.sin(Math.PI*k))})};return null}
- if(s.type==='pyramid'&&/flip/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,2.5),rot:-TAU*sm(k),pose:mixPose('TUCK',Math.sin(Math.PI*k))})};
+ if(s.type==='pyramid'&&/flip/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,2.5),r:TAU*sm(k),hv:BK,pose:mixPose('TUCK',Math.sin(Math.PI*k))})};
  return null}
 function figure(g,a,po,dip,tw){const L=lookOf(a),Y=v=>-(v-3.6),ln='rgba(30,0,40,.38)',hf=(HTS.find(h=>h[0]===L.ht)||HTS[1])[2];
  g.save();g.translate(0,3.6);g.scale(hf,hf);g.translate(0,-3.6);
@@ -907,6 +910,10 @@ function figure(g,a,po,dip,tw){const L=lookOf(a),Y=v=>-(v-3.6),ln='rgba(30,0,40,
  if(L.hs==='bun'){g.beginPath();g.arc(0,Y(hcY+1.05),.5,0,TAU);g.fill()}
  if(L.bow!=='none'&&L.hs!=='short'){const k=L.bow==='big'?1:.62,by=hcY+(L.hs==='bun'?1.5:.88);g.fillStyle=L.bowC;g.beginPath();g.moveTo(0,Y(by));g.lineTo(-.9*k,Y(by+.62*k));g.lineTo(-.9*k,Y(by-.45*k));g.closePath();g.moveTo(0,Y(by));g.lineTo(.9*k,Y(by+.62*k));g.lineTo(.9*k,Y(by-.45*k));g.closePath();g.fill();g.strokeStyle=lum(L.bowC)>.8?top:ln;g.lineWidth=.13;g.stroke();g.beginPath();g.arc(0,Y(by),.2*k,0,TAU);g.fill();g.stroke()}
  g.restore()}
+function lowPt(po,r,side){const c=Math.cos(r),sn=Math.sin(r),pts=[],D2=Math.PI/180;
+ [[-.95,po.aL],[.95,po.aR]].forEach(([x,a])=>pts.push([x+Math.sin(a*D2)*2.3*po.ka,5.25-Math.cos(a*D2)*2.3*po.ka]));
+ [[-.42,po.lL,po.kL],[.42,po.lR,po.kR]].forEach(([x,a,k])=>pts.push([x+Math.sin(a*D2)*2.8*k,3.1-Math.cos(a*D2)*2.8*k]));pts.push([0,7.8],[-1,5.4],[1,5.4]);
+ let lo=1e9;pts.forEach(([x,y])=>{const t=y-3.6,h=t*c+(side?-x*sn:0);if(h<lo)lo=h});return lo}
 const MOT=new Set(['jump','tumble','basket','dismount','mount','pyramid']);
 function motion(a,ei,cnt){const r=R();let out=null;if(countAt(S.t)<sc0())return null;
  for(const [e,off] of [[ei-1,8],[ei,0]]){const ev=r.eights[e];if(!ev)continue;const c=cnt+off;
@@ -942,12 +949,14 @@ function draw3D(map,hl,cv){const rec=!!cv;if(!rec)HIT3=[];cv=cv||c3;let w,h,dpr;
   g.fillStyle='rgba(40,0,50,.28)';g.beginPath();g.ellipse(fx,fy,1.1*1.7*sc,.42*1.7*sc*(.4+tilt*.6),0,0,Math.PI*2);g.fill();
   const h0=hl&&hl[a.id];if(h0||(!rec&&S.sel.has(a.id))){g.strokeStyle=h0||'#fff';g.lineWidth=3;g.beginPath();g.ellipse(fx,fy,1.5*1.7*sc,.6*1.7*sc*(.4+tilt*.6),0,0,Math.PI*2);g.stroke()}
   if(el>.3){const q=P(X,el,Z);g.setLineDash([3,4]);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.5;g.beginPath();g.moveTo(fx,fy);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([])}
-  const mo=mn&&motion(a,mn.ei,mn.cnt),po=mo&&mo.pose||POSE.STAND,rt=mo&&mo.rot||0,twa=mo&&mo.tw||0,twf=twa?Math.max(.22,Math.abs(Math.cos(twa))):1;
-  let my=mo&&mo.y||0;{const U=4.3,Dn=3.3*Math.max(po.kL,po.kR,.55),c0=Math.cos(rt),lo=Math.min(U*c0,-Dn*c0)-1.2*Math.abs(Math.sin(rt));my+=Math.max(0,-(3.6+my+lo))}
+  const mo=mn&&motion(a,mn.ei,mn.cnt),po=mo&&mo.pose||POSE.STAND,r0=mo&&mo.r||0,hv=mo&&mo.hv||BK,twa=mo&&mo.tw||0,twf=twa?Math.max(.22,Math.abs(Math.cos(twa))):1;
+  let my=mo&&mo.y||0;if(r0)my+=Math.max(0,-(3.6+my+lowPt(po,r0,hv[0]!==0)));
   if(my>.4){g.fillStyle='rgba(40,0,50,.12)';g.beginPath();g.ellipse(fx,fy,1.1*1.7*sc*.8,.42*1.7*sc*.8*(.4+tilt*.6),0,0,Math.PI*2);g.fill()}
   const [px,py,ps]=P(X,el+my+3.6,Z),up=P(X,el+my+4.6,Z),vx=up[0]-px,vy=up[1]-py,sv=Math.hypot(vx,vy)||1,ang=Math.atan2(vx,-vy),dip=mo&&mo.dip?mo.dip*.35:0;
-  g.save();g.translate(px,py);g.rotate(ang);g.scale(ps*twf,sv);g.rotate(rt);
+  let phi=0,Lf=1;if(r0){const hR=hv[0]*cy-hv[1]*sy,hD=hv[0]*sy+hv[1]*cy,sxv=Math.sin(r0)*hR,syv=(Math.cos(r0)*ca-Math.sin(r0)*hD*sa)/Math.max(ca,.05);phi=Math.atan2(sxv,syv);Lf=clamp(Math.hypot(sxv,syv),.28,1.6)}
+  g.save();g.translate(px,py);g.rotate(ang+phi);g.scale(ps*twf,sv*Lf);
   figure(g,a,po,dip,twf);
+  if(mo&&mo.hands&&r0&&Math.cos(r0)<-.55){g.restore();g.save();const hp=P(X,el+.05,Z);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(hp[0],hp[1],1.6*hp[2],.5*hp[2]*(.4+tilt*.6),0,0,TAU);g.fill();g.restore();g.save();g.translate(px,py);g.rotate(ang+phi);g.scale(ps*twf,sv*Lf)}
   if(!rec)HIT3.push({id:a.id,x:px,y:py,rx:Math.max(14,1.7*ps),ry:Math.max(22,4.3*sv)});
   const tp=g.getTransform().transformPoint(new DOMPoint(0,-(4.15-dip-3.6)));g.restore();
   const nt=lib.ui.names&&(S.sel.has(a.id)||(lib.ui.zoom||100)>=170)?(()=>{const hf=(HTS.find(h=>h[0]===lookOf(a).ht)||HTS[1])[2];return P(X,el+my+9.6*hf,Z)})():null;
