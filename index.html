@@ -47,6 +47,8 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;
 .tabs button.on{color:#fff;border-color:#fff}.tabs button{display:inline-flex;align-items:center;gap:7px}.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.tabs .ts{display:none}
 @media(max-width:640px){.tabs{gap:0;padding:0 4px;overflow:visible}.tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:12.5px;padding:6px 2px 7px;border-bottom-width:3px;min-height:52px;line-height:1.1}.tabs .tl{display:none}.tabs .ts{display:block;white-space:nowrap}.tabs svg{width:22px;height:22px}}
 .msh{fill:rgba(40,0,50,.18)}
+.lookdlg{max-width:720px;width:100%}.lkwrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;margin:12px 0}.lkprev{display:flex;flex-direction:column;align-items:center;gap:8px;position:sticky;top:0}#lkCv{width:180px;height:240px;border-radius:18px;background:linear-gradient(#fff4f9,#ffe0ef)}.lkopts{display:grid;gap:12px;max-height:56vh;overflow:auto;padding-right:4px}.lkopts h4{margin:0 0 6px;font-size:14px;color:var(--muted,#8a5a7d)}.lsws{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lsw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #e8bcd3;cursor:pointer;padding:0}.lsw.on{box-shadow:0 0 0 3px #ec4f97}.lsw.no{background:repeating-linear-gradient(45deg,#fff 0 5px,#f3c6dc 5px 10px)}.lsws input[type=color]{width:40px;height:36px;border:0;background:none;padding:0;cursor:pointer}.lkopts .seg{flex-wrap:wrap}
+@media(max-width:600px){.lkwrap{grid-template-columns:1fr}.lkprev{position:sticky;top:-18px;z-index:2;flex-direction:row;justify-content:center;background:var(--card,#fff7fb);padding:20px 0 6px;margin:0 -4px;border-bottom:1px solid #f6d3e4}#lkCv{width:104px;height:138px}.lkopts{max-height:none}.lookdlg .dact{flex-wrap:wrap}.lookdlg .dact #lkAll{width:100%}}
 #fFb{display:grid;gap:10px}.fbkind button{flex:1}.stars{display:flex;gap:4px;margin-top:4px}.stars button{font-size:32px;line-height:1;background:none;border:0;color:#f3c6dc;cursor:pointer;padding:2px 3px;min-width:44px;min-height:44px}.stars button.on{color:#ffb000}#fbText{min-height:110px;resize:vertical;font:inherit}.fbbtn{width:100%}.fbrow{border:1px solid var(--line,#f6d3e4);border-radius:14px;padding:10px 12px;margin:0 0 8px}.fbrow b{margin-right:6px}.fbrow .muted{font-size:13px}.fbrow p{margin:6px 0 0;white-space:pre-wrap}
 .aucheck{display:none;text-align:center}.authcard.checking>*:not(.aucheck){display:none!important}.authcard.checking .aucheck{display:block}.aucheck svg{width:76px;height:76px;margin:4px auto 6px;display:block}.aucheck h2{margin:0 0 6px}.aucheck p{margin:0 0 10px}.aucheck ol{text-align:left;margin:0 0 16px;padding-left:22px;line-height:1.5}.aucheck ol li{margin:4px 0}.aucheck .b{margin-top:8px}.aucheck .lnk2{margin-top:6px}
 main{padding:14px max(3vw,12px);max-width:1400px;margin:0 auto}
@@ -219,11 +221,11 @@ table.sheet{border-collapse:collapse;width:100%;min-width:860px;table-layout:fix
 .kv b{color:var(--ink);font-variant-numeric:tabular-nums}
 .bpm{font:700 44px/1 Fredoka,sans-serif;width:120px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:4px 10px}
 /* team */
-.arow{display:grid;grid-template-columns:44px minmax(0,1fr) 130px 92px 44px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:44px minmax(0,1fr) 130px 92px auto 44px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .grp{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
 .grp input{width:56px}
-@media(max-width:600px){.arow{grid-template-columns:44px minmax(0,1fr) 44px;}.arow select,.arow .grp{grid-column:2}.arow select{grid-row:2}.arow .grp{grid-row:3}}
+@media(max-width:600px){.arow{grid-template-columns:44px minmax(0,1fr) 44px;}.arow select,.arow .grp,.arow .lkb{grid-column:2}.arow select{grid-row:2}.arow .grp{grid-row:3}.arow .lkb{grid-row:4;justify-self:start}}
 /* transport */
 .tp{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--tp);color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
 .tb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -509,6 +511,7 @@ body.viewing .eoi,body.viewing #team{pointer-events:none;opacity:.7}
       <div class="row eo"><button class="b" id="aAdd">+ Athlete</button><button class="b" id="aAdd4">+ Stunt group</button></div>
     </div>
     <div id="team"></div>
+    <div class="row" style="margin:10px 0 2px"><button class="b" id="lkTeam">✨ Customize looks</button></div>
     <p class="note">Group numbers let the Stunt groups and Pyramid formations arrange each group around its flyer, and let you pick a whole group when placing a skill.</p>
   </section>
 </main>
@@ -610,6 +613,14 @@ body.viewing .eoi,body.viewing #team{pointer-events:none;opacity:.7}
   </div>
 </section>
 
+<dialog id="dLook"><div class="dlg lookdlg">
+  <div class="row" style="justify-content:space-between;gap:8px"><button type="button" class="b" id="lkPrev" aria-label="Previous athlete">‹</button><h3 id="lkName" style="margin:0;text-align:center;flex:1"></h3><button type="button" class="b" id="lkNext" aria-label="Next athlete">›</button></div>
+  <div class="lkwrap">
+    <div class="lkprev"><canvas id="lkCv" aria-label="Preview of the athlete"></canvas><button type="button" class="b" id="lkJump">Try a toe touch</button></div>
+    <div class="lkopts" id="lkOpts"></div>
+  </div>
+  <div class="dact"><button type="button" class="b" id="lkAll">Use this uniform for the whole team</button><span class="sp"></span><button type="button" class="b" id="lkRand">🎲 Mix it up</button><button type="button" class="b on" id="lkDone">Done</button></div>
+</div></dialog>
 <dialog id="dFb"><form class="dlg" id="fFb" novalidate>
   <h3>Send feedback</h3>
   <div class="seg fbkind" id="fbKind"><button type="button" data-k="review" class="on">⭐ Review</button><button type="button" data-k="idea">💡 Idea</button><button type="button" data-k="bug">🐞 Bug</button></div>
@@ -704,11 +715,17 @@ function sample(){
 }
 const okUrl=u=>/^https?:\/\//.test(u||'')||/^\/_blob\/[A-Za-z0-9_-]{8,64}$/.test(u||'');
 const okColor=c=>/^#[0-9a-f]{3,8}$/i.test(c||'');
+const SKIN=['#ffe3d3','#f6cba9','#e3aa80','#c68657','#8d5a3b','#5e3a26'],HAIRC=['#2b1b14','#4a2c1d','#7a4a2a','#b5773d','#e8c27a','#f6e3ab','#c0392b','#ff7ab6','#7c5cff','#9aa3b2'],
+ HAIRS=[['pony','Ponytail'],['bun','Bun'],['braid','Braid'],['long','Long'],['short','Short']],BOWS=[['none','None'],['small','Small'],['big','Big']],BOTS=[['skirt','Skirt'],['shorts','Shorts'],['pants','Pants']],HTS=[['s','Short',.92],['m','Average',1],['t','Tall',1.07]],
+ LOOK0={skin:'#ffe3d3',hair:'#4a2c1d',hs:'pony',bow:'big',bowC:'#ffffff',bot:'skirt',botC:'',trim:'#ffffff',pom:'',ht:'m'};
+const inSet=(v,arr)=>arr.some(x=>x[0]===v);
+function cleanLook(l){l=l&&typeof l==='object'?l:{};const o={...LOOK0};['skin','hair','bowC','trim'].forEach(k=>{if(okColor(l[k]))o[k]=l[k]});['botC','pom'].forEach(k=>{if(l[k]===''||okColor(l[k]))o[k]=l[k]||''});if(inSet(l.hs,HAIRS))o.hs=l.hs;if(inSet(l.bow,BOWS))o.bow=l.bow;if(inSet(l.bot,BOTS))o.bot=l.bot;if(inSet(l.ht,HTS))o.ht=l.ht;return o}
+const lookOf=a=>a.look?cleanLook(a.look):LOOK0;
 function normR(r){
  r.id=String(r.id||uid());r.name=String(r.name||'Routine');r.bpm=clamp(+r.bpm||144,40,240);r.offset=Math.max(0,+r.offset||0);
  r.startCount=clamp(parseInt(r.startCount)||1,1,8);r.layers=(Array.isArray(r.layers)?r.layers:[]).slice(0,8).map(l=>({id:String(l.id||uid()),name:String(l.name||'Layer').slice(0,40),start:Math.max(0,+l.start||0),in:Math.max(0,+l.in||0),out:l.out==null||!isFinite(+l.out)?null:Math.max(0,+l.out),vol:clamp(isFinite(+l.vol)?+l.vol:1,0,1.5),mute:!!l.mute,fadeIn:clamp(+l.fadeIn||0,0,10),fadeOut:clamp(+l.fadeOut||0,0,10),dur:Math.max(0,+l.dur||0),ext:/^[a-z0-9]{2,5}$/.test(l.ext||'')?l.ext:'mp3',asset:/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(l.asset||'')?l.asset:''}));r.mat={cols:clamp(parseInt(r.mat&&r.mat.cols)||9,1,20),rows:clamp(parseInt(r.mat&&r.mat.rows)||7,2,14)};r.musicName=String(r.musicName||'');r.musicAsset=/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(r.musicAsset||'')?r.musicAsset:'';r.musicDirty=!!r.musicDirty;
  r.share=r.share&&/^[a-z0-9]{12,40}$/.test(r.share.id||'')?{id:r.share.id,live:r.share.live!==false,src:String(r.share.src||''),path:String(r.share.path||''),url:okUrl(r.share.url)?r.share.url:''}:null;
- const seenB={};r.athletes=(r.athletes||[]).map((a,i)=>({id:String(a.id||uid()),name:String(a.name||`Athlete ${i+1}`),color:okColor(a.color)?a.color:PAL[i%PAL.length],role:a.role==='Base'?((seenB[a.group||'x'+i]=(seenB[a.group||'x'+i]||0)+1)===1?'Main base':'Side base'):ROLES.includes(a.role)?a.role:'Flex',group:clamp(parseInt(a.group)||0,0,99)}));
+ const seenB={};r.athletes=(r.athletes||[]).map((a,i)=>({id:String(a.id||uid()),name:String(a.name||`Athlete ${i+1}`),color:okColor(a.color)?a.color:PAL[i%PAL.length],role:a.role==='Base'?((seenB[a.group||'x'+i]=(seenB[a.group||'x'+i]||0)+1)===1?'Main base':'Side base'):ROLES.includes(a.role)?a.role:'Flex',group:clamp(parseInt(a.group)||0,0,99),...(a.look?{look:cleanLook(a.look)}:{})}));
  if(!Array.isArray(r.eights)||!r.eights.length)r.eights=[blankEight(PRESETS.lines.fn(r.athletes))];
  let prev=null;
  r.eights.forEach(e=>{e.id=e.id||uid();e.note=String(e.note||'');e.move=[0,2,4,6,8].includes(+e.move)?+e.move:4;e.pos=e.pos||{};
@@ -863,6 +880,27 @@ function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.rol
   if(/ball up/i.test(n))return {T:Math.max(d,2),f:k=>({pose:mixPose('TUCK',Math.sin(Math.PI*k))})};return null}
  if(s.type==='pyramid'&&/flip/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,2.5),rot:-TAU*sm(k),pose:mixPose('TUCK',Math.sin(Math.PI*k))})};
  return null}
+function figure(g,a,po,dip,tw){const L=lookOf(a),Y=v=>-(v-3.6),ln='rgba(30,0,40,.38)',hf=(HTS.find(h=>h[0]===L.ht)||HTS[1])[2];
+ g.save();g.translate(0,3.6);g.scale(hf,hf);g.translate(0,-3.6);
+ const seg=(x0,y0,x1,y1,wd,col,ol=1)=>{g.lineCap='round';g.beginPath();g.moveTo(x0,Y(y0));g.lineTo(x1,Y(y1));if(ol){g.strokeStyle=ln;g.lineWidth=wd+.22;g.stroke()}g.strokeStyle=col;g.lineWidth=wd;g.stroke()},
+  end=(x0,y0,dg,len)=>{const r=dg*Math.PI/180;return [x0+Math.sin(r)*len,y0-Math.cos(r)*len]};
+ const hipY=3.1-dip,shY=5.25-dip,hcY=6.83-dip,top=a.color,bc=L.botC||a.color;
+ g.fillStyle=L.hair;
+ if(L.hs==='long'){g.beginPath();g.ellipse(0,Y(hcY-.5),1.15,1.5,0,0,TAU);g.fill()}
+ if(L.hs==='pony'){g.beginPath();g.moveTo(.15,Y(hcY+.95));g.quadraticCurveTo(1.85,Y(hcY+1.05),1.4,Y(hcY-1.05));g.quadraticCurveTo(1.05,Y(hcY+.05),.25,Y(hcY+.45));g.closePath();g.fill()}
+ if(L.hs==='braid')for(let i=0;i<5;i++){g.beginPath();g.arc(.95+i*.06,Y(hcY+.15-i*.42),.32-i*.025,0,TAU);g.fill()}
+ [[-.42,po.lL,po.kL],[.42,po.lR,po.kR]].forEach(([x,dg,k])=>{const len=2.8*k,[x1,y1]=end(x,hipY,dg,len);seg(x,hipY,x1,y1,.9,L.bot==='pants'?bc:L.skin);if(L.bot==='shorts'){const [xm,ym]=end(x,hipY,dg,len*.42);seg(x,hipY,xm,ym,1.08,bc,0)}const [xs,ys]=end(x,hipY,dg,len-.22);seg(xs,ys,x1,y1,.92,'#ffffff')});
+ if(L.bot==='skirt'){const sp=Math.min(1,Math.max(Math.abs(po.lL),Math.abs(po.lR))/90),w=1.5+sp*.55,hy=hipY-.78+sp*.38;g.fillStyle=bc;g.strokeStyle=ln;g.lineWidth=.12;g.beginPath();g.moveTo(-1.02,Y(hipY+.45));g.lineTo(1.02,Y(hipY+.45));g.lineTo(w,Y(hy));g.lineTo(-w,Y(hy));g.closePath();g.fill();g.stroke();g.strokeStyle=L.trim;g.lineWidth=.16;g.beginPath();g.moveTo(-w+.12,Y(hy+.2));g.lineTo(w-.12,Y(hy+.2));g.stroke()}
+ if(L.bot==='shorts'||L.bot==='pants'){g.fillStyle=bc;g.beginPath();g.ellipse(0,Y(hipY+.15),1.0,.45,0,0,TAU);g.fill()}
+ seg(0,hipY+.25,0,shY+.2,2.1,top);
+ g.strokeStyle=L.trim;g.lineWidth=.17;g.lineCap='round';g.beginPath();g.moveTo(-.68,Y(shY+.72));g.lineTo(0,Y(shY-.3));g.lineTo(.68,Y(shY+.72));g.stroke();g.beginPath();g.moveTo(-.95,Y(hipY+.42));g.lineTo(.95,Y(hipY+.42));g.stroke();
+ [[-.95,po.aL],[.95,po.aR]].forEach(([x,dg])=>{const [x1,y1]=end(x,shY,dg,2.3*po.ka);seg(x,shY,x1,y1,.62,L.skin);if(L.pom){g.fillStyle=L.pom;for(let i=0;i<9;i++){const an=i/9*TAU;g.beginPath();g.arc(x1+Math.cos(an)*.38,Y(y1)+Math.sin(an)*.38,.3,0,TAU);g.fill()}g.beginPath();g.arc(x1,Y(y1),.4,0,TAU);g.fill()}});
+ g.fillStyle=L.skin;g.strokeStyle=ln;g.lineWidth=.16;g.beginPath();g.arc(0,Y(hcY),.94,0,TAU);g.fill();g.stroke();
+ if(tw>.6){g.fillStyle='#3d1035';g.beginPath();g.arc(-.32,Y(hcY-.08),.09,0,TAU);g.arc(.32,Y(hcY-.08),.09,0,TAU);g.fill();g.strokeStyle='#c2185b';g.lineWidth=.09;g.beginPath();g.arc(0,Y(hcY-.3),.27,.15*Math.PI,.85*Math.PI);g.stroke()}
+ g.fillStyle=L.hair;g.beginPath();g.arc(0,Y(hcY),1.0,Math.PI,TAU);if(L.hs==='short'){g.quadraticCurveTo(.6,Y(hcY+.3),0,Y(hcY+.42));g.quadraticCurveTo(-.6,Y(hcY+.3),-1,Y(hcY))}else{g.lineTo(.96,Y(hcY-.35));g.quadraticCurveTo(.72,Y(hcY+.2),0,Y(hcY+.4));g.quadraticCurveTo(-.72,Y(hcY+.2),-.96,Y(hcY-.35))}g.closePath();g.fill();
+ if(L.hs==='bun'){g.beginPath();g.arc(0,Y(hcY+1.05),.5,0,TAU);g.fill()}
+ if(L.bow!=='none'&&L.hs!=='short'){const k=L.bow==='big'?1:.62,by=hcY+(L.hs==='bun'?1.5:.88);g.fillStyle=L.bowC;g.beginPath();g.moveTo(0,Y(by));g.lineTo(-.9*k,Y(by+.62*k));g.lineTo(-.9*k,Y(by-.45*k));g.closePath();g.moveTo(0,Y(by));g.lineTo(.9*k,Y(by+.62*k));g.lineTo(.9*k,Y(by-.45*k));g.closePath();g.fill();g.strokeStyle=lum(L.bowC)>.8?top:ln;g.lineWidth=.13;g.stroke();g.beginPath();g.arc(0,Y(by),.2*k,0,TAU);g.fill();g.stroke()}
+ g.restore()}
 const MOT=new Set(['jump','tumble','basket','dismount','mount','pyramid']);
 function motion(a,ei,cnt){const r=R();let out=null;if(countAt(S.t)<sc0())return null;
  for(const [e,off] of [[ei-1,8],[ei,0]]){const ev=r.eights[e];if(!ev)continue;const c=cnt+off;
@@ -902,14 +940,8 @@ function draw3D(map,hl,cv){const rec=!!cv;cv=cv||c3;let w,h,dpr;if(rec){w=cv.wid
   if(my>.4){g.fillStyle='rgba(40,0,50,.12)';g.beginPath();g.ellipse(fx,fy,1.1*1.7*sc*.8,.42*1.7*sc*.8*(.4+tilt*.6),0,0,Math.PI*2);g.fill()}
   const [px,py,ps]=P(X,el+my+3.6,Z),up=P(X,el+my+4.6,Z),vx=up[0]-px,vy=up[1]-py,sv=Math.hypot(vx,vy)||1,ang=Math.atan2(vx,-vy),dip=mo&&mo.dip?mo.dip*.35:0;
   g.save();g.translate(px,py);g.rotate(ang);g.scale(ps*twf,sv);g.rotate(rt);
-  const Y=v=>-(v-3.6-0)+dip*0,ln='rgba(30,0,40,.38)',lim=(x0,y0,dg,len,wd,col)=>{const ar=dg*Math.PI/180,x1=x0+Math.sin(ar)*len,y1=y0-Math.cos(ar)*len;g.lineCap='round';g.beginPath();g.moveTo(x0,Y(y0));g.lineTo(x1,Y(y1));g.strokeStyle=ln;g.lineWidth=wd+.22;g.stroke();g.strokeStyle=col;g.lineWidth=wd;g.stroke()};
-  const hipY=3.1-dip,shY=5.25-dip;
-  lim(-.42,hipY,po.lL,2.8*po.kL,.95,a.color);lim(.42,hipY,po.lR,2.8*po.kR,.95,a.color);
-  g.lineCap='round';g.beginPath();g.moveTo(0,Y(hipY+.25));g.lineTo(0,Y(shY+.2));g.strokeStyle=ln;g.lineWidth=2.32;g.stroke();g.strokeStyle=a.color;g.lineWidth=2.1;g.stroke();
-  lim(-.95,shY,po.aL,2.3*po.ka,.62,'#ffe3d3');lim(.95,shY,po.aR,2.3*po.ka,.62,'#ffe3d3');
-  const hcY=6.83-dip;g.fillStyle='#ffe3d3';g.strokeStyle=ln;g.lineWidth=.16;g.beginPath();g.arc(0,Y(hcY),.94,0,Math.PI*2);g.fill();g.stroke();
-  g.fillStyle='#fff';g.beginPath();g.moveTo(0,Y(hcY+.85));g.lineTo(-.85,Y(hcY+1.45));g.lineTo(-.85,Y(hcY+.42));g.closePath();g.moveTo(0,Y(hcY+.85));g.lineTo(.85,Y(hcY+1.45));g.lineTo(.85,Y(hcY+.42));g.closePath();g.fill();g.strokeStyle=a.color;g.lineWidth=.14;g.stroke();
-  const tp=g.getTransform().transformPoint(new DOMPoint(0,Y(4.25-dip)));g.restore();
+  figure(g,a,po,dip,twf);
+  const tp=g.getTransform().transformPoint(new DOMPoint(0,-(4.15-dip-3.6)));g.restore();
   if(twf>.45){const fs=Math.max(9,Math.min(15,1.4*ps));g.font=`800 ${fs}px Nunito,sans-serif`;g.textAlign='center';g.fillStyle=lum(a.color)>.6?'#3d1035':'#fff';g.fillText(ini(a.name),tp.x/dpr,tp.y/dpr+fs*.35)}
   if(lib.ui.names){g.font=`700 ${Math.round(11*u)}px Nunito,sans-serif`;g.fillStyle=dk?'#fff':'#3d1035';g.fillText(a.name,fx,fy+.9*sc+11*u)}});
  if(rec){const cc=countAt(S.t),e2=Math.floor(cc/8),c2=Math.floor(cc-e2*8)+1,pad=Math.round(22*u),on=cc>=sc0()&&e2>=0&&e2<r.eights.length;g.textAlign='left';g.fillStyle='rgba(61,16,53,.85)';g.font=`700 ${Math.round(24*u)}px Fredoka,Nunito,sans-serif`;g.fillText(r.name,pad,pad+20*u);
@@ -1014,14 +1046,40 @@ $('#sTxt').addEventListener('click',()=>download(fname(' count sheet.txt'),sheet
 $('#sAdd').addEventListener('click',()=>{S.ei=R().eights.length-1;addEight();renderSheet()});
 
 /* ---------- team ---------- */
+/* ---------- athlete looks ---------- */
+let LK=null,lkT=0;
+const lkA=()=>R().athletes.find(x=>x.id===LK);
+function lkDraw(y=0,pose=POSE.STAND){const cv=$('#lkCv'),a=lkA();if(!cv||!a)return;const W=cv.clientWidth||180,H=cv.clientHeight||240,d=window.devicePixelRatio||1;if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const ppf=H/11.5,gy=H-10;g.fillStyle='rgba(40,0,50,.13)';g.beginPath();g.ellipse(W/2,gy,1.9*ppf/(1+y*.08),.55*ppf/(1+y*.08),0,0,TAU);g.fill();
+ g.setTransform(d*ppf,0,0,d*ppf,(W/2)*d,(gy-(3.6+y)*ppf)*d);figure(g,a,pose,0,1);g.setTransform(d,0,0,d,0,0)}
+function lkAnim(){cancelAnimationFrame(lkT);const t0=performance.now(),T=1100;const f=t=>{const k=Math.min(1,(t-t0)/T);lkDraw(arc(k,3),mixPose('TOE',Math.sin(Math.PI*k)**.6));if(k<1)lkT=requestAnimationFrame(f)};lkT=requestAnimationFrame(f)}
+function renderLook(){const a=lkA();if(!a)return;const L=lookOf(a);$('#lkName').textContent=a.name;
+ const sw=(f,list,cur,none)=>`<div class="lsws">${none?`<button type="button" class="lsw no${!cur?' on':''}" data-lf="${f}" data-v="" aria-label="${none}" title="${none}"></button>`:''}${list.map(c=>`<button type="button" class="lsw${c===cur?' on':''}" data-lf="${f}" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-lf="${f}" value="${okColor(cur)&&cur.length===7?cur:'#ffffff'}" aria-label="Pick any colour"></div>`;
+ const ch=(f,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" class="${v===cur?'on':''}" data-lf="${f}" data-v="${v}">${l}</button>`).join('')}</div>`;
+ const UNI=[...PAL.slice(0,8),'#ffffff','#111827','#1e3a8a','#7f1d1d'];
+ $('#lkOpts').innerHTML=`<div><h4>Skin tone</h4>${sw('skin',SKIN,L.skin)}</div><div><h4>Hair</h4>${ch('hs',HAIRS,L.hs)}<div style="height:8px"></div>${sw('hair',HAIRC,L.hair)}</div><div><h4>Bow</h4>${ch('bow',BOWS,L.bow)}${L.bow!=='none'?`<div style="height:8px"></div>${sw('bowC',[...UNI],L.bowC)}`:''}</div><div><h4>Uniform top</h4>${sw('color',UNI,a.color)}</div><div><h4>Bottoms</h4>${ch('bot',BOTS,L.bot)}<div style="height:8px"></div>${sw('botC',UNI,L.botC,'Same as top')}</div><div><h4>Trim</h4>${sw('trim',['#ffffff','#ffd166','#c0c7d1','#111827',...PAL.slice(0,4)],L.trim)}</div><div><h4>Poms</h4>${sw('pom',['#ffffff','#ffd166','#c0c7d1',...PAL.slice(0,6)],L.pom,'No poms')}</div><div><h4>Height</h4>${ch('ht',HTS,L.ht)}</div>`;
+ lkDraw()}
+function setLook(f,v,commit=true){const a=lkA();if(!a)return;const fn=()=>{if(f==='color')a.color=v;else a.look={...lookOf(a),[f]:v}};if(commit)change(fn);else fn();renderLook()}
+function openLook(id){const r=R();LK=id||(r.athletes[0]&&r.athletes[0].id);if(!LK){toast('Add an athlete first');return}renderLook();$('#dLook').showModal();setTimeout(lkDraw,30)}
+$('#lkOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-lf]');if(b)setLook(b.dataset.lf,b.dataset.v)});
+$('#lkOpts').addEventListener('input',e=>{const t=e.target;if(t.matches('input[data-lf]')){const a=lkA();if(t.dataset.lf==='color')a.color=t.value;else a.look={...lookOf(a),[t.dataset.lf]:t.value};lkDraw()}});
+$('#lkOpts').addEventListener('change',e=>{const t=e.target;if(t.matches('input[data-lf]'))setLook(t.dataset.lf,t.value)});
+$('#lkJump').addEventListener('click',lkAnim);
+$('#lkDone').addEventListener('click',()=>{cancelAnimationFrame(lkT);$('#dLook').close()});
+const lkStep=d=>{const r=R(),i=r.athletes.findIndex(x=>x.id===LK);if(i<0)return;LK=r.athletes[(i+d+r.athletes.length)%r.athletes.length].id;renderLook()};
+$('#lkPrev').addEventListener('click',()=>lkStep(-1));$('#lkNext').addEventListener('click',()=>lkStep(1));
+$('#lkAll').addEventListener('click',()=>{const a=lkA();if(!a)return;const L=lookOf(a);change(()=>R().athletes.forEach(b=>{if(b===a)return;b.color=a.color;b.look={...lookOf(b),bot:L.bot,botC:L.botC,trim:L.trim,bow:L.bow,bowC:L.bowC,pom:L.pom}}));toast('Uniform copied to the whole team')});
+$('#lkRand').addEventListener('click',()=>{const a=lkA(),pk=l=>l[Math.floor(Math.random()*l.length)];if(!a)return;change(()=>{a.look={...lookOf(a),skin:pk(SKIN),hair:pk(HAIRC.slice(0,6)),hs:pk(HAIRS)[0],ht:pk(HTS)[0]}});renderLook();lkAnim()});
+$('#lkTeam').addEventListener('click',()=>openLook());
 function renderTeam(){const r=R();$('#teamCount').textContent=`· ${r.athletes.length} athletes`;
- $('#team').innerHTML=r.athletes.map(a=>`<div class="arow" data-id="${esc(a.id)}"><button class="sw" data-sw style="background:${a.color}" aria-label="Change colour for ${esc(a.name)}"></button><input class="in" data-f="name" value="${esc(a.name)}" aria-label="Name"><select class="in" data-f="role" aria-label="Role">${ROLES.map(x=>`<option${x===a.role?' selected':''}>${x}</option>`).join('')}</select><label class="grp">Group<input class="in" type="number" min="0" max="99" inputmode="numeric" data-f="group" value="${a.group}"></label><button class="b" data-del aria-label="Remove ${esc(a.name)}">✕</button></div>`).join('')||'<p class="muted">No athletes yet. Add your team to start placing them on the mat.</p>'}
+ $('#team').innerHTML=r.athletes.map(a=>`<div class="arow" data-id="${esc(a.id)}"><button class="sw" data-sw style="background:${a.color}" aria-label="Change colour for ${esc(a.name)}"></button><input class="in" data-f="name" value="${esc(a.name)}" aria-label="Name"><select class="in" data-f="role" aria-label="Role">${ROLES.map(x=>`<option${x===a.role?' selected':''}>${x}</option>`).join('')}</select><label class="grp">Group<input class="in" type="number" min="0" max="99" inputmode="numeric" data-f="group" value="${a.group}"></label><button class="b lkb" data-look aria-label="Customize look for ${esc(a.name)}">✨ Look</button><button class="b" data-del aria-label="Remove ${esc(a.name)}">✕</button></div>`).join('')||'<p class="muted">No athletes yet. Add your team to start placing them on the mat.</p>'}
 function addAthletes(list){const r=R();change(()=>{list.forEach((o,k)=>{const a={id:uid(),name:o.name||`Athlete ${r.athletes.length+1}`,color:o.color||PAL[r.athletes.length%PAL.length],role:o.role||'Flex',group:o.group||0};r.athletes.push(a);r.eights.forEach(e=>{e.pos[a.id]={x:clamp(.5+(k-(list.length-1)/2)*.07,.05,.95),y:.92}})})})}
 $('#aAdd').addEventListener('click',()=>addAthletes([{}]));
 $('#aAdd4').addEventListener('click',()=>{const r=R(),g=Math.max(0,...r.athletes.map(a=>a.group))+1,c=PAL[(g-1)%PAL.length];addAthletes(['Flyer','Main base','Side base','Back spot'].map(role=>({role,group:g,color:c})));toast(`Stunt group ${g} added`)});
 $('#team').addEventListener('change',e=>{const row=e.target.closest('[data-id]'),f=e.target.dataset.f;if(!row||!f)return;const a=R().athletes.find(x=>x.id===row.dataset.id);if(!a)return;const v=e.target.value;change(()=>{a[f]=f==='group'?clamp(parseInt(v)||0,0,99):f==='name'?(v.trim()||a.name):v})});
 $('#team').addEventListener('click',e=>{const row=e.target.closest('[data-id]');if(!row)return;const r=R(),id=row.dataset.id;
  if(e.target.closest('[data-sw]')){const a=r.athletes.find(x=>x.id===id);change(()=>{a.color=PAL[(PAL.indexOf(a.color)+1)%PAL.length]})}
+ if(e.target.closest('[data-look]')){openLook(id);return}
  if(e.target.closest('[data-del]')){change(()=>{r.athletes=r.athletes.filter(a=>a.id!==id);r.eights.forEach(ev=>{delete ev.pos[id];ev.skills.forEach(s=>{s.who=s.who.filter(w=>w!==id)})});S.sel.delete(id)});toast('Athlete removed — Undo brings them back')}});
 
 /* ---------- audio engine ---------- */
@@ -1303,7 +1361,7 @@ function renderSetup(){if(S.tab!=='setup')return;const r=R(),n=r.eights.length,s
  $$('#lenPre button').forEach(b=>b.classList.toggle('on',b.dataset.t===$('#lenTarget').value.trim()));
  const m=r.mat;$$('#matPre button').forEach((b,i)=>b.classList.toggle('on',MATS[i].c===m.cols&&MATS[i].r===m.rows));if(act!==$('#matCols'))$('#matCols').value=m.cols;if(act!==$('#matRows'))$('#matRows').value=m.rows;
  const cm=lib.ui.units==='m'||lib.ui.units==='cm';$$('#unitSeg button').forEach(b=>b.classList.toggle('on',b.dataset.u===(cm?'m':'ft')));$('#lblCols').textContent=cm?'Mats across (1.83 m strips)':'Mats across (6 ft strips)';$('#lblRows').textContent=cm?'Depth (1.83 m squares)':'Depth (6 ft squares)';
- $('#matInfo').textContent=`Floor is ${dimTxt(m)}: ${m.cols} mat${m.cols>1?'s':''} across, each ${cm?'183 cm':'6 ft'} wide. Changing the size keeps athletes' real spacing around the centre.`;
+ $('#matInfo').textContent=`Floor is ${dimTxt(m)}: ${m.cols} mat${m.cols>1?'s':''} across, each ${cm?'1.83 m':'6 ft'} wide. Changing the size keeps athletes' real spacing around the centre.`;
  $$('.scseg button').forEach(b=>b.classList.toggle('on',+b.dataset.sc===r.startCount));renderShare()}
 function setLength(n){const r=R();n=clamp(Math.round(n)||1,1,300);const had=r.eights.length;if(n===had||S.view){if(S.view)change(()=>{});return}let lost=0;
  change(()=>{if(n>r.eights.length){while(r.eights.length<n)r.eights.push(blankEight(r.eights[r.eights.length-1].pos))}else r.eights.splice(n).forEach(e=>lost+=e.skills.length);S.ei=clamp(S.ei,0,r.eights.length-1)});
@@ -1623,10 +1681,10 @@ $('#fFb').addEventListener('submit',async e=>{e.preventDefault();const msg=$('#f
  const kindL={review:'Review',idea:'Idea / update',bug:'Bug report'}[fbK],stars=fbK==='review'&&fbS?'★'.repeat(fbS)+'☆'.repeat(5-fbS):'',who=(user&&user.email)||em||'a guest',info=fbK==='bug'?fbInfo():`${HOST==='claude'?'Claude app':location.host} · ${new Date().toString()}`;
  const btn=$('#fbSend');btn.disabled=true;out.textContent='Sending…';let saved=false,mailed=false;
  if(sb){try{const {error}=await sb.from('feedback').insert({kind:fbK,rating:fbK==='review'&&fbS?fbS:null,message:msg.slice(0,4000),email:em||null,user_id:user?user.id:null,info:info.slice(0,1000)});saved=!error}catch(_){}}
- if(HOST==='web'&&FB_TO){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(FB_TO),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`BowCount ${kindL}${stars?' '+stars:''} from ${who}`,_template:'table',_captcha:'false',Type:kindL,Rating:stars||'-',Message:msg||'(no message)',email:em||(user&&user.email)||'',From:who,Details:info})});clearTimeout(tm);const j=await res.json().catch(()=>({}));mailed=res.ok&&String(j.success)!=='false'}catch(_){}}
+ if(HOST==='web'&&FB_TO){const send=(async()=>{try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(FB_TO),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`BowCount ${kindL}${stars?' '+stars:''} from ${who}`,_template:'table',_captcha:'false',Type:kindL,Rating:stars||'-',Message:msg||'(no message)',email:em||(user&&user.email)||'',From:who,Details:info})});clearTimeout(tm);const j=await res.json().catch(()=>({}));return res.ok&&String(j.success)!=='false'}catch(_){return false}})();if(!saved)mailed=await send}
  btn.disabled=false;
  if(mailed||saved){$('#dFb').close();$('#fbText').value='';fbS=0;toast(fbK==='bug'?'Thanks! Your bug report was sent.':fbK==='idea'?'Thanks! Your idea was sent.':'Thanks for your review! 💖');return}
- if(!FB_TO){out.textContent='Feedback isn’t set up on this site yet. Please try again later.';return}
+ if(!FB_TO||!FB_TO.includes('@')){out.textContent=saved?'':'Couldn’t send your feedback right now. Please check your connection and try again.';return}
  const body=`${kindL}${stars?' '+stars:''}\n\n${msg}\n\n- ${who}\n${info}`,url=`mailto:${FB_TO}?subject=${encodeURIComponent('BowCount '+kindL)}&body=${encodeURIComponent(body)}`;
  out.innerHTML=`Couldn’t send it from here. <a href="${esc(url)}" target="_blank" rel="noopener">Open your email app to send it</a> instead.`});
 function authCheck(em){const c=$('.authcard');$('#auCkEm').textContent=em;$('#auCkMsg').textContent='';c.classList.add('checking');try{localStorage.setItem('bc.pending',em)}catch(_){}setTimeout(()=>{try{$('#auCkIn').focus()}catch(_){}},50)}

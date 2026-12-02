@@ -4,10 +4,6 @@ A website for cheer coaches: formations on the mat, skills on every count, music
 
 It also works offline once loaded, and people can add it to their home screen like an app.
 
-**Live site:** [bowcount.netlify.app](https://bowcount.netlify.app)
-
-**Built with:** HTML, CSS and JavaScript (a single-page progressive web app), Supabase for accounts, database and file storage, and Netlify for hosting.
-
 ## What's in this folder
 
 | File | What it is |

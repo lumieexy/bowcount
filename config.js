@@ -6,5 +6,5 @@
 window.EIGHTCOUNT_CONFIG = {
   supabaseUrl: "https://xcqrtamlrzvcjodtlzec.supabase.co",      // e.g. "https://abcdefghijklm.supabase.co"
   supabaseAnonKey: "sb_publishable_sBS--1W7OkuvveoKjrFFCg_iRKwlIKD",  // the long "anon" / "publishable" key
-  feedbackEmail: ""     // where reviews, ideas and bug reports are emailed: type your email between the quotes
+  feedbackEmail: "7178db5f6de56ee79f7ede23e61a5330"     // private FormSubmit code (not an email address)
 };
