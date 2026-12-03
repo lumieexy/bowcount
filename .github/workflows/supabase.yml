@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +23,22 @@ jobs:
             echo "::warning::Add the SUPABASE_DB_URL secret in GitHub (Settings > Secrets and variables > Actions). Skipping for now."
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
+
+      - name: Put the database password into the connection string
+        if: env.SKIP != '1' && env.SUPABASE_DB_PASSWORD != ''
+        # Lets you paste the Session pooler string exactly as Supabase shows it
+        # (with [YOUR-PASSWORD] still in it) and keep the password in its own secret.
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import os, urllib.parse as u
+          url = os.environ["SUPABASE_DB_URL"].strip()
+          pw = u.quote(os.environ["SUPABASE_DB_PASSWORD"].strip(), safe="")
+          scheme, rest = url.split("://", 1)
+          at = rest.rfind("@")
+          user = rest[:at].split(":", 1)[0] if at >= 0 else "postgres"
+          host = rest[at + 1:]
+          print(f"SUPABASE_DB_URL={scheme}://{user}:{pw}@{host}")
+          PY
 
       - name: Apply new database changes
         if: env.SKIP != '1'

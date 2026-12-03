@@ -91,8 +91,8 @@ Once this is set up, you only update GitHub. Netlify redeploys the website by it
 **Netlify (website):** in Netlify open your site, go to **Site configuration → Build & deploy → Continuous deployment → Link repository**, choose **GitHub**, then pick **lumieexy/bowcount** and branch **main**. Leave the build command empty and set the publish directory to `.`. `netlify.toml` already holds these settings. Every push to `main` now updates bowcount.netlify.app within about a minute.
 
 **Supabase (database):** the workflow in `.github/workflows/supabase.yml` applies new files in `supabase/migrations/` to your database.
-1. In Supabase, click **Connect** at the top of your project and copy the **Session pooler** connection string (it starts with `postgresql://postgres.`). Put your database password in place of `[YOUR-PASSWORD]`.
-2. In GitHub, open the repo, then go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `SUPABASE_DB_URL` and paste that connection string as the value.
+1. In Supabase, click **Connect** at the top of your project and copy the **Session pooler** connection string (it starts with `postgresql://postgres.`). Leave `[YOUR-PASSWORD]` in it as it is.
+2. In GitHub, open the repo, then go to **Settings → Secrets and variables → Actions → New repository secret**. Add two secrets: `SUPABASE_DB_URL` with that connection string, and `SUPABASE_DB_PASSWORD` with your database password (reset it under **Project Settings → Database** if you don't know it).
 3. Open the **Actions** tab, choose **Update Supabase database**, and click **Run workflow** once to check it works.
 
 To change the database later, add a new file in `supabase/migrations/` named like `20270115093000_add_attendance.sql`. Never edit old migration files.
