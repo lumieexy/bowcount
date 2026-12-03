@@ -23,11 +23,7 @@ jobs:
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
-      - uses: supabase/setup-cli@v1
-        if: env.SKIP != '1'
-        with:
-          version: latest
-
       - name: Apply new database changes
         if: env.SKIP != '1'
-        run: supabase db push --remote="$SUPABASE_DB_URL" --include-all --yes
+        # The Supabase CLI comes from npm, which avoids GitHub's download rate limit.
+        run: npx --yes supabase@latest db push --remote="$SUPABASE_DB_URL" --include-all --yes
