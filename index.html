@@ -47,6 +47,13 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;
 .tabs button.on{color:#fff;border-color:#fff}.tabs button{display:inline-flex;align-items:center;gap:7px}.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.tabs .ts{display:none}
 @media(max-width:640px){.tabs{gap:0;padding:0 4px;overflow:visible}.tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:12.5px;padding:6px 2px 7px;border-bottom-width:3px;min-height:52px;line-height:1.1}.tabs .tl{display:none}.tabs .ts{display:block;white-space:nowrap}.tabs svg{width:22px;height:22px}}
 .msh{fill:rgba(40,0,50,.18)}
+.sheet2{min-width:860px}.shh,.shr{display:grid;grid-template-columns:110px minmax(0,1fr)}.shh{grid-template-columns:110px repeat(8,minmax(0,1fr));background:var(--pri);color:#fff;font:700 18px Fredoka,sans-serif;border-radius:14px 14px 0 0}.shh span{padding:8px;text-align:center}.shh span:first-child{text-align:left}
+.shr{border:1px solid var(--line);border-top:0}.shr.cur .shl{box-shadow:inset 5px 0 0 var(--red)}.shl{padding:8px;background:var(--card);border-right:1px solid var(--line)}.shl small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.shg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:4px;padding:4px 0;position:relative}.shc{border-left:1px solid var(--line);cursor:pointer;min-height:44px}.shc:first-child{border-left:0}.shc:hover{background:color-mix(in srgb,var(--pri) 7%,transparent)}.shc.pre{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 7%,transparent) 6px 12px)}
+.shk{z-index:1;margin:0 3px;justify-content:flex-start;border-radius:12px!important;min-height:36px;overflow:hidden;touch-action:none;cursor:grab;flex-wrap:wrap;row-gap:0;text-align:left}.shk b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.shk em{flex-basis:100%;padding-left:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dropon{background:color-mix(in srgb,var(--pri) 22%,transparent)!important;outline:2px dashed var(--pri);outline-offset:-3px}.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 24px rgba(40,0,50,.3);opacity:.95}body.dragging{user-select:none;cursor:grabbing}
+.pal{margin:0 0 10px}.palrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sk.pal{cursor:grab;touch-action:none}.sk.pal.on{box-shadow:0 0 0 2px var(--c) inset;font-weight:800}
+#skills .sk{touch-action:none;cursor:grab}.contk{font-size:12px;color:var(--mute);border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:999px;padding:3px 9px}
 .cadd{display:block;margin:4px auto 0;width:28px;height:28px;border-radius:50%;border:1px dashed #ec4f97;background:none;color:#ec4f97;font:800 16px Nunito,sans-serif;cursor:pointer;line-height:1}
 .facen{fill:#fff;stroke:rgba(40,0,50,.5);stroke-width:1.2;pointer-events:none}
 .tpth{fill:none;stroke:#ffd166;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}.tend{fill:none;stroke:var(--c);stroke-width:2.5;stroke-dasharray:4 4}
@@ -369,9 +376,10 @@ body.viewing .eoi,body.viewing #team{pointer-events:none;opacity:.7}
       <h2 style="font-size:34px" id="sheetTitle">Count sheet</h2>
       <div class="row"><button class="b sm" id="sCopy">Copy as text</button><button class="b sm" id="sCsv">Download CSV</button><button class="b sm" id="sTxt">Download TXT</button></div>
     </div>
-    <div class="scroll"><table class="sheet" id="sheet"></table></div>
+    <div class="pal" id="pal" aria-label="Skill types"><span class="help">Drag a skill onto a count, or tap one here and then tap a count:</span><div class="palrow" id="palRow"></div></div>
+    <div class="scroll"><div class="sheet2" id="sheet"></div></div>
     <div class="row eo" style="margin-top:12px"><button class="b" id="sAdd">+ Add 8-count</button></div>
-    <p class="note">Tap any empty box to place a skill on that count. Striped boxes are still busy with a skill that lasts more than one count.</p>
+    <p class="note">Tap a box to add a skill, as many per count as you like. Skills stretch across every count they last. Drag a skill to move it to another count or 8-count.</p>
   </section>
 
   <section class="view" id="v-music" hidden>
@@ -678,7 +686,7 @@ const PLURAL={'Flyer':'Flyers','Top fly':'Top flies','Mid tier':'Mid tiers','Mai
 const TYPES={mount:{l:'Mount',c:'#8b5cf6'},pose:{l:'Pose',c:'#a855f7'},dismount:{l:'Dismount',c:'#c026d3'},basket:{l:'Basket',c:'#14b8a6'},tumble:{l:'Tumbling',c:'#ff4f9a'},jump:{l:'Jump',c:'#f59e0b'},pyramid:{l:'Pyramid',c:'#0ea5e9'},dance:{l:'Motion/Dance',c:'#ec4899'},trans:{l:'Transition',c:'#64748b'},voice:{l:'Voice callout',c:'#f97316'},cue:{l:'Cue/Note',c:'#22c55e'}};
 const VOICE=["Let's go!","Let's go, let's go, let's go!",'Make some noise!','Turn it up!','Bring the energy!','Here we go, here we go!',"Let's get loud!",'Full out!','Hit zero!','Go big!','Show them what you got!','Last eight, let\'s go!','Here we go!','Five, six, seven, eight!','Ready? OK!','Hit it!','Show time!','Dismount!','Stunt it!','Hold it!','Go team!','Bring it on!',"Let's do this!",'Woo!','Hey!','Smile!','Big finish!'];
 const LIB={voice:VOICE,mount:['Load in','Thigh stand','Shoulder sit','Prep','Elevator','Extension','Half up','Full up','Double up','Switch up','Ball up','Tick-tock'],pose:['Clean','Liberty','Heel stretch','Arabesque','Scorpion','Bow and arrow','Needle','Scale','Cupie','Awesome','High V','Toe touch pose'],dismount:['Cradle','Pop down','Step down','Full down','Double down','Front tuck','Back tuck'],basket:['Straight ride','Toe touch','Pike','Kick single','Kick double','Full','Kick full','Double full','Ball X','Back tuck','Layout','Back full'],tumble:['Cartwheel','Round off','Back walkover','Front walkover','Back handspring','Round off back handspring','Standing tuck','Back tuck','Layout','Full','Double full','Punch front','Whip'],jump:['Toe touch','Hurdler','Pike','Herkie','Tuck jump','Double nine','Spread eagle','Toe touch back handspring'],pyramid:['Pyramid load','Pyramid hit','Braced flip','Pyramid release','Pyramid dismount'],dance:['High V','Low V','T motion','Broken T','Touchdown','Low touchdown','Punch','Clasp','Daggers','Candlesticks','K motion','L motion','Diagonal','Hips','Hit','Wave','Dance section'],trans:['Travel','Turn around','Kneel','Spread out','Group up','Run off'],cue:['Crowd cue','Sign','Spirit yell','Note']};
-const S={view:null,tab:'form',ei:0,sel:new Set(),multi:false,playing:false,t:0,loop:false,click:false,rate:1};
+const S={view:null,tab:'form',ei:0,sel:new Set(),multi:false,playing:false,t:0,loop:false,click:false,rate:1,armT:null};
 const A={ctx:null,buf:null,undo:[],sel:null,snapSel:true,orig:null,edited:false,upState:'',trim:null,trimFor:null,keep:true,fxAt:'p',fxVol:.9,busy:false,tmFor:null};
 const V={start:0,span:20};
 const undoStack=[];
@@ -841,8 +849,8 @@ function trT(s){const r=R(),a=r.athletes.find(x=>s.who.includes(x.id))||r.athlet
 function trOffsets(ei,cntF){const r=R(),e=r.eights[ei],nx=r.eights[ei+1],off={};if(!e)return off;
  e.skills.forEach(s=>{if(!s.tr||!TRV.has(s.type))return;const T=trT(s),k=sm(clamp((cntF-s.c)/T,0,1));if(cntF<s.c)return;const ids=s.who.length?s.who:r.athletes.map(a=>a.id);
   ids.forEach(id=>{const v=trVec(e,nx,s,id);if(!v)return;const o=off[id]||(off[id]={x:0,y:0});o.x+=v.dx*k;o.y+=v.dy*k})});return off}
-function turnOf(s){if(s.turn!=null)return s.turn;const n=s.name||'';if(s.type==='mount')return /double up/i.test(n)?720:/full up/i.test(n)?360:/half up/i.test(n)?180:0;if(s.type==='dismount')return /double down/i.test(n)?720:/full down/i.test(n)?360:0;return 0}
-const turnT=s=>Math.max(1.5,s.dur||1);
+function turnOf(s){if(s.turn!=null)return s.turn;const n=s.name||'';if(s.type==='mount')return /double up/i.test(n)?720:/full up/i.test(n)?360:/half up/i.test(n)?180:0;if(s.type==='dismount')return /double down/i.test(n)?720:/full down/i.test(n)?360:0;if(s.type==='trans'&&/turn around/i.test(n))return 180;return 0}
+const turnT=s=>Math.max(s.type==='trans'?1:1.5,s.dur||1);
 const STUNTT=new Set(['mount','dismount','basket','pyramid','pose']);
 function faceAt(a,ei,cntF){const r=R();let ang=0;for(let e=0;e<=ei&&e<r.eights.length;e++){const ev=r.eights[e],lim=e<ei?99:cntF;for(const s of ev.skills){if(s.c>lim||(s.who.length&&!s.who.includes(a.id)))continue;if(STUNTT.has(s.type)&&!FLY.has(a.role))continue;if(s.face)ang=FACE[s.face];const tn=turnOf(s);if(tn){const k=e<ei?1:clamp((cntF-s.c)/turnT(s),0,1);ang+=tn*sm(k)}}}return ang}
 function posAt(t){const r=R(),c=countAt(t);let ei=Math.floor(c/8);if(ei<0)return {map:r.eights[0].pos,ei:0,cnt:0};if(ei>=r.eights.length)return {map:r.eights[r.eights.length-1].pos,ei:r.eights.length-1,cnt:9};
@@ -930,7 +938,15 @@ function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.rol
    if(k<.9){const q=(k-.68)/.22;return {absY:cH,r:1.25*sm(Math.min(1,q*3)),hv:BK,pose:mixPose('CRADLE',Math.min(1,q*3))}}
    const q=(k-.9)/.1;return {absY:cH*(1-sm(q)),r:1.25*(1-sm(q)),hv:BK,pose:mixPose('CRADLE',1-q)}}}}
  if(s.type==='dismount'&&!fly&&/cradle/i.test(n))return {T:Math.max(d,2),f:k=>({pose:mixPose('CATCH',k<.25?0:k<.4?win(k,.25,.4):k<.85?1:1-win(k,.85,1)),dip:k>.3&&k<.85?.4:0})};
- if(!fly)return null;
+ if(s.type==='pose'){const ps=pickP(PSE,n,{aL:-140,aR:140}),T=Math.max(d,1);return {T,mask:'full',f:k=>({pose:poseOf(ps,hold(k,T,.4,.3))})}}
+ if(s.type==='dance'){const T=Math.max(d,1);if(/wave/i.test(n))return {T,mask:'arms',f:k=>{const w=Math.sin(k*T*Math.PI*2);return {pose:poseOf({aL:-90-60*w,aR:90-60*w},hold(k,T,.3,.3))}}};
+  if(/dance|section/i.test(n))return {T,mask:'arms',f:k=>{const b=Math.floor(k*T*2)%2;return {pose:poseOf(b?{aL:-140,aR:140}:{aL:-35,aR:35},hold(k,T,.2,.25)),y:.25*Math.abs(Math.sin(k*T*Math.PI*2))}}};
+  const am=pickP(ARMS,n,{aL:-140,aR:140});return {T,mask:'arms',f:k=>({pose:poseOf(am,hold(k,T,.22,.3))})}}
+ if(s.type==='trans'){const T=Math.max(d,1);if(/kneel/i.test(n))return {T,f:k=>({pose:poseOf({fL:8,fR:8,kL:.55,kR:.55,aL:-20,aR:20},hold(k,T,.5,.4))})};
+  return {T,f:k=>{const w=Math.sin(k*T*Math.PI*2),e=hold(k,T,.25,.25);return {pose:poseOf({fL:28*w,fR:-28*w,gL:-30*w,gR:30*w,kL:1-.12*Math.abs(w),kR:1-.12*Math.abs(w)},e),y:.12*Math.abs(Math.sin(k*T*Math.PI*2))*e}}}}
+ if((s.type==='mount'||s.type==='pyramid')&&!fly){const T=Math.max(d,2);return {T,mask:'legs',f:k=>({dip:k<.35?Math.sin(Math.PI*k/.35):0})}}
+ if(!fly){if(s.type==='dismount')return {T:Math.max(d,2),mask:'legs',f:k=>({dip:k<.3?Math.sin(Math.PI*k/.3)*.6:0})};return null}
+ if(s.type==='dismount'&&/step/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,.8),pose:mixPose('V',Math.sin(Math.PI*k)*.5)})};
  if(s.type==='dismount'){
   if(/front tuck|back tuck|tuck|flip|salto/i.test(n)){const fr=/front/i.test(n);return {T:Math.max(d,2.5),h0:1,f:(k,h0)=>({absY:(1-sm(k))*h0+arc(k,3.8),r:TAU*sm(win(k,.12,.82)),hv:fr?FR:BK,pose:mixPose('TUCK',Math.sin(Math.PI*win(k,.08,.9))),fly:1})}}
   if(/cradle/i.test(n))return {T:Math.max(d,2),h0:1,f:(k,h0)=>{const cH=3.3;if(k<.3){const q=k/.3;return {absY:h0+1.6*Math.sin(Math.PI/2*q),pose:mixPose('V',q)}}if(k<.75){const q=(k-.3)/.45,top=h0+1.6;return {absY:top+(cH-top)*sm(q),r:1.25*sm(q),hv:BK,pose:mixPose('CRADLE',sm(q))}}const q=(k-.75)/.25;return {absY:cH*(1-sm(q)),r:1.25*(1-sm(q)),hv:BK,pose:mixPose('CRADLE',1-q)}}};
@@ -938,7 +954,7 @@ function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.rol
   if(turnOf(s))return {T:Math.max(d,2),f:k=>({pose:mixPose('V',Math.sin(Math.PI*k)*.6)})};return null}
  if(s.type==='mount'){if(/ball up/i.test(n))return {T:Math.max(d,2),f:k=>({pose:mixPose('TUCK',Math.sin(Math.PI*k))})};
   const ps=pickP(PSE,n,null);if(ps&&!/high v/i.test(n))return {T:Math.max(d,2),f:k=>({pose:poseOf(ps,hold(k,Math.max(d,2),.6,.4))})};
-  if(turnOf(s))return {T:Math.max(d,2),f:k=>({pose:mixPose('V',Math.sin(Math.PI*k)*.5)})};return null}
+  if(turnOf(s))return {T:Math.max(d,2),f:k=>({pose:mixPose('V',Math.sin(Math.PI*k)*.5),dip:k<.3?Math.sin(Math.PI*k/.3):0})};return {T:Math.max(d,2),f:k=>({dip:k<.3?Math.sin(Math.PI*k/.3):0,pose:mixPose('V',k>.6?Math.sin(Math.PI*win(k,.6,1))*.4:0)})}}
  if(s.type==='pyramid'&&/flip/i.test(n))return {T:Math.max(d,2),f:k=>({y:arc(k,2.5),r:TAU*sm(k),hv:BK,pose:mixPose('TUCK',Math.sin(Math.PI*k))})};
  return null}
 function figure(g,a,po,dip,tw,fs=0,hT=null){const back=tw<-.35,side=Math.abs(tw)<=.35;const L=lookOf(a),Y=v=>-(v-3.6),ln='rgba(30,0,40,.38)',hf=(HTS.find(h=>h[0]===L.ht)||HTS[1])[2];
@@ -1108,7 +1124,7 @@ function whoLabel(w){const r=R();if(!w.length)return '';if(w.length===r.athletes
 function chip(s){const t=TYPES[s.type]||TYPES.cue,w=whoLabel(s.who);return `<button class="sk" data-sk="${esc(s.id)}" style="--c:${t.c}" title="${esc(t.l+(s.note?' — '+s.note:''))}"><i></i>${esc(s.name)}${w||s.dur>1?`<em>${esc(w)}${s.dur>1?' · '+s.dur+' cts':''}</em>`:''}</button>`}
 function renderSide(cnt){const r=R(),e=r.eights[S.ei];$('#eTitle').textContent=`8-count ${S.ei+1}`;if(document.activeElement!==$('#eNote'))$('#eNote').value=e.note;$('#eMove').value=String(e.move);
  $('#eLeft').disabled=S.ei===0;$('#eRight').disabled=S.ei===r.eights.length-1;$('#eDel').disabled=r.eights.length<2;
- let h='';for(let c=1;c<=8;c++){const ss=e.skills.filter(s=>s.c===c);const pre=S.ei===0&&c<r.startCount;h+=`<div class="crow${cnt===c?' now':''}${pre?' pre':''}"${pre?' title="Before the routine starts"':''}><span class="cn">${c}</span><div class="chips" data-ei="${S.ei}">${ss.map(chip).join('')||(pre?'<span class="empty">Before the start</span>':'<span class="empty">—</span>')}</div><button class="b add eo" data-add="${c}" aria-label="Add skill on count ${c}">+</button></div>`}
+ let h='';for(let c=1;c<=8;c++){const ss=e.skills.filter(s=>s.c===c);const pre=S.ei===0&&c<r.startCount;const cont=e.skills.filter(s=>s.c<c&&s.c+s.dur>c).map(s=>`<span class="contk" style="--c:${(TYPES[s.type]||TYPES.cue).c}">↳ ${esc(s.name)}</span>`).join('');h+=`<div class="crow${cnt===c?' now':''}${pre?' pre':''}" data-ei="${S.ei}" data-c="${c}"${pre?' title="Before the routine starts"':''}><span class="cn">${c}</span><div class="chips" data-ei="${S.ei}">${ss.map(chip).join('')}${cont}${ss.length||cont?'':(pre?'<span class="empty">Before the start</span>':'<span class="empty">—</span>')}</div><button class="b add eo" data-add="${c}" aria-label="Add skill on count ${c}">+</button></div>`}
  $('#skills').innerHTML=h}
 function renderTop(){const r=R();$('#rName').textContent=r.name;$('#sampleFlag').hidden=!r.sample||lib.ui.flagOff||!!S.view;
  [['#tSnap','snap'],['#tPaths','paths'],['#tNames','names']].forEach(([s,k])=>{$(s).classList.toggle('on',!!lib.ui[k]);$(s).setAttribute('aria-pressed',!!lib.ui[k])});
@@ -1184,7 +1200,7 @@ $('#tMirror').addEventListener('click',()=>{const r=R(),pos=r.eights[S.ei].pos,i
 $('#hideFlag').addEventListener('click',()=>{lib.ui.flagOff=true;save();renderTop()});
 $('#strip').addEventListener('click',e=>{if(e.target.closest('#addEight')){addEight();return}const b=e.target.closest('[data-ei]');if(b)goEight(+b.dataset.ei)});
 function addEight(){const r=R();change(()=>{r.eights.splice(S.ei+1,0,blankEight(r.eights[S.ei].pos));S.ei++});S.t=startOf(S.ei);renderTransport(1);toast('8-count added (copied the current formation)')}
-$('#skills').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){openSkill(S.ei,+a.dataset.add);return}const k=e.target.closest('[data-sk]');if(k)openSkill(S.ei,1,k.dataset.sk)});
+$('#skills').addEventListener('click',e=>{if(DRG.block)return;const a=e.target.closest('[data-add]');if(a){openSkill(S.ei,+a.dataset.add);return}const k=e.target.closest('[data-sk]');if(k)openSkill(S.ei,1,k.dataset.sk)});
 $('#eNote').addEventListener('change',e=>change(()=>{R().eights[S.ei].note=e.target.value.trim()}));
 $('#eMove').addEventListener('change',e=>change(()=>{R().eights[S.ei].move=+e.target.value}));
 $('#eDel').addEventListener('click',()=>{const r=R();if(r.eights.length<2)return;change(()=>{r.eights.splice(S.ei,1);S.ei=clamp(S.ei,0,r.eights.length-1)});toast('8-count deleted — Undo brings it back')});
@@ -1192,10 +1208,30 @@ function moveEight(d){const r=R(),j=S.ei+d;if(j<0||j>=r.eights.length)return;cha
 $('#eLeft').addEventListener('click',()=>moveEight(-1));$('#eRight').addEventListener('click',()=>moveEight(1));
 
 /* ---------- count sheet ---------- */
-function renderSheet(){const r=R();$('#sheetTitle').textContent=`Count sheet · ${r.bpm} BPM · ${fmtS(routineSecs(r))}`;let h='<thead><tr><th>8-ct</th>'+[1,2,3,4,5,6,7,8].map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
- r.eights.forEach((e,i)=>{h+=`<tr class="${i===S.ei?'cur':''}"><th><button class="lnk" data-go="${i}">${i+1}</button><small>${esc(e.note)}</small></th>`;for(let c=1;c<=8;c++){const ss=e.skills.filter(s=>s.c===c),cont=!ss.length&&e.skills.some(s=>s.c<c&&s.c+s.dur>c);h+=`<td data-ei="${i}" data-c="${c}" class="${cont?'cont':''}${i===0&&c<r.startCount?' pre':''}"><div class="chips">${ss.map(chip).join('')}</div>${ss.length?`<button type="button" class="cadd" data-addc aria-label="Add another skill on count ${c}">+</button>`:''}</td>`}h+='</tr>'});
- $('#sheet').innerHTML=h+'</tbody>'}
-$('#sheet').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){goEight(+g.dataset.go);setTab('form');return}const td=e.target.closest('td');if(!td)return;const ei=+td.dataset.ei,k=e.target.closest('[data-sk]');openSkill(ei,+td.dataset.c,k&&!e.target.closest('[data-addc]')?k.dataset.sk:null)});
+function lanes(ss){const L=[];return ss.slice().sort((a,b)=>a.c-b.c||b.dur-a.dur).map(s=>{const end=s.c+Math.min(s.dur,9-s.c);let li=L.findIndex(e=>e<=s.c);if(li<0){li=L.length;L.push(0)}L[li]=end;return [s,li]}).concat([[null,L.length]])}
+function renderSheet(){const r=R();$('#sheetTitle').textContent=`Count sheet · ${r.bpm} BPM · ${fmtS(routineSecs(r))}`;
+ $('#palRow').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button type="button" class="sk pal${S.armT===k?' on':''}" data-pal="${k}" style="--c:${t.c}"><i></i>${esc(t.l)}</button>`).join('');
+ let h='<div class="shh"><span>8-ct</span>'+[1,2,3,4,5,6,7,8].map(c=>`<span>${c}</span>`).join('')+'</div>';
+ r.eights.forEach((e,i)=>{const pl=lanes(e.skills),n=pl[pl.length-1][1]+1;let g='';
+  for(let c=1;c<=8;c++)g+=`<div class="shc${i===0&&c<r.startCount?' pre':''}" data-ei="${i}" data-c="${c}" style="grid-column:${c};grid-row:1 / span ${n}" aria-label="Add a skill on 8-count ${i+1}, count ${c}"></div>`;
+  pl.forEach(([sk,li])=>{if(!sk)return;const t=TYPES[sk.type]||TYPES.cue,sp=Math.max(1,Math.min(sk.dur,9-sk.c)),w=whoLabel(sk.who);g+=`<button type="button" class="sk shk" data-sk="${esc(sk.id)}" data-ei="${i}" style="--c:${t.c};grid-column:${sk.c} / span ${sp};grid-row:${li+1}" title="${esc(t.l+(sk.note?' — '+sk.note:''))}"><i></i><b>${esc(sk.name)}</b>${w||sp>1?`<em>${esc(w)}${sk.dur>1?' · '+sk.dur+' cts':''}</em>`:''}</button>`});
+  h+=`<div class="shr${i===S.ei?' cur':''}"><div class="shl"><button class="lnk" data-go="${i}">${i+1}</button><small>${esc(e.note)}</small></div><div class="shg" style="grid-template-rows:repeat(${n},minmax(40px,auto))">${g}</div></div>`});
+ $('#sheet').innerHTML=h}
+$('#sheet').addEventListener('click',e=>{if(DRG.block)return;const g=e.target.closest('[data-go]');if(g){goEight(+g.dataset.go);setTab('form');return}const k=e.target.closest('[data-sk]');if(k){const ei=+k.dataset.ei,sk=R().eights[ei].skills.find(x=>x.id===k.dataset.sk);openSkill(ei,sk?sk.c:1,k.dataset.sk);return}const c=e.target.closest('.shc');if(!c)return;openAt(+c.dataset.ei,+c.dataset.c,S.armT)});
+$('#palRow').addEventListener('click',e=>{if(DRG.block)return;const b=e.target.closest('[data-pal]');if(!b)return;S.armT=S.armT===b.dataset.pal?null:b.dataset.pal;$$('#palRow [data-pal]').forEach(x=>x.classList.toggle('on',x.dataset.pal===S.armT));if(S.armT)toast(`Now tap a count to add ${TYPES[S.armT].l}`)});
+function openAt(ei,c,type){openSkill(ei,c);if(type){setType(type);$('#dsDur').value=String(DEFDUR[type]||1);drawTr();dsOpts()}}
+/* ---------- drag & drop skills (mouse and touch) ---------- */
+const DRG={on:null,block:false};
+document.addEventListener('pointerdown',e=>{const k=e.target.closest('#sheet [data-sk],#skills [data-sk],#palRow [data-pal]');if(!k||e.button>0||document.body.classList.contains('viewer'))return;const host=k.closest('[data-ei]');DRG.on={el:k,x:e.clientX,y:e.clientY,moved:false,id:k.dataset.sk,pal:k.dataset.pal,from:k.dataset.ei!=null?+k.dataset.ei:host?+host.dataset.ei:S.ei,pid:e.pointerId}});
+document.addEventListener('pointermove',e=>{const d=DRG.on;if(!d||e.pointerId!==d.pid)return;if(!d.moved){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;const gh=d.el.cloneNode(true);gh.className+=' ghost';gh.style.width=Math.min(220,d.el.offsetWidth)+'px';document.body.appendChild(gh);d.gh=gh;document.body.classList.add('dragging')}
+ e.preventDefault();d.gh.style.left=e.clientX+'px';d.gh.style.top=e.clientY+'px';const t=document.elementFromPoint(e.clientX,e.clientY),cell=t&&t.closest('#sheet .shc,#sheet .shk,#skills .crow');$$('.dropon').forEach(x=>x.classList.remove('dropon'));const tc=cell&&(cell.classList.contains('shk')?cell.closest('.shg').querySelector(`.shc[data-c="${cellC(cell)}"]`):cell);if(tc)tc.classList.add('dropon');d.tc=tc},{passive:false});
+function cellC(el){const g=el.style.gridColumn||'';return parseInt(g)||1}
+document.addEventListener('pointerup',e=>{const d=DRG.on;DRG.on=null;if(!d||!d.moved)return;d.gh&&d.gh.remove();document.body.classList.remove('dragging');$$('.dropon').forEach(x=>x.classList.remove('dropon'));DRG.block=true;setTimeout(()=>DRG.block=false,80);
+ const tc=d.tc;if(!tc)return;const ei=tc.dataset.ei!=null?+tc.dataset.ei:S.ei,c=+tc.dataset.c;if(!c)return;
+ if(d.pal){openAt(ei,c,d.pal);return}
+ const r=R(),src=r.eights[d.from],sk=src&&src.skills.find(x=>x.id===d.id);if(!sk||(d.from===ei&&sk.c===c))return;
+ change(()=>{src.skills=src.skills.filter(x=>x!==sk);sk.c=c;r.eights[ei].skills.push(sk)});toast(`Moved ${sk.name} to 8-count ${ei+1}, count ${c}`)});
+document.addEventListener('pointercancel',()=>{const d=DRG.on;DRG.on=null;if(d&&d.gh){d.gh.remove();document.body.classList.remove('dragging')}});
 function sheetText(){const r=R();let t=`${r.name} — ${r.bpm} BPM${r.startCount>1?`, starts on count ${r.startCount}`:''}\n`;r.eights.forEach((e,i)=>{t+=`\n8-count ${i+1}${e.note?' — '+e.note:''}\n`;if(!e.skills.length)t+='  (no skills)\n';e.skills.forEach(s=>{t+=`  ${s.c}${s.dur>1?'-'+Math.min(8,s.c+s.dur-1):''}: ${s.name} (${TYPES[s.type].l})${s.who.length?' — '+whoLabel(s.who):''}${s.note?' · '+s.note:''}\n`})});return t}
 function sheetCsv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',r=R();let t='8-count,Section,Count,Counts held,Type,Skill,Who,Note\n';r.eights.forEach((e,i)=>e.skills.forEach(s=>{t+=[i+1,q(e.note),s.c,s.dur,q(TYPES[s.type].l),q(s.name),q(whoLabel(s.who)),q(s.note)].join(',')+'\n'}));return t}
 $('#sCopy').addEventListener('click',()=>{try{navigator.clipboard.writeText(sheetText()).then(()=>toast('Count sheet copied'),()=>toast('Copy was blocked here'))}catch(e){toast('Copy was blocked here')}});
