@@ -30,4 +30,4 @@ jobs:
 
       - name: Apply new database changes
         if: env.SKIP != '1'
-        run: supabase db push --db-url "$SUPABASE_DB_URL" --include-all --yes
+        run: supabase db push --remote="$SUPABASE_DB_URL" --include-all --yes
