@@ -1,5 +1,5 @@
 // Offline support: keeps BowCount working with no signal at the gym.
-const V = 'eightcount-v28';
+const V = 'eightcount-v29';
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './stickers/bow.svg', './stickers/sparkles.svg', './stickers/butterfly.svg', './stickers/bunny.svg', './stickers/pearl-heart.svg', './stickers/chrome-heart.svg', './stickers/rainbow-cloud.svg', './stickers/daisy.svg',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
 self.addEventListener('install', e => {

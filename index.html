@@ -316,6 +316,13 @@ main .b.red,dialog .b.red{color:#c2185b}
 .flag{border-radius:20px!important}
 .matwrap{background:linear-gradient(135deg,#f9a8d4,#d8b4fe 50%,#a5d8ff)!important;border:2.5px solid var(--plum);box-shadow:0 5px 0 var(--plum),0 18px 34px -16px rgba(125,63,201,.55)!important}
 .matwrap .ms,.matwrap .mt{fill:var(--plum)!important;opacity:.85;font-weight:800}
+/* big, obvious play button */
+.tp .play{width:auto;min-width:132px;height:64px;padding:0 26px 0 18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(100deg,#ff6fae,#f472b6 40%,#c084fc);color:#fff;border:3px solid #fff;box-shadow:0 0 0 4px #ff8cc6,0 10px 24px -6px rgba(236,79,151,.8);font:800 20px Fredoka,Nunito,sans-serif;letter-spacing:.3px}
+.tp .play svg{width:28px;height:28px;fill:currentColor}
+.tp .play:hover{transform:scale(1.04)}.tp .play:active{transform:scale(.97)}
+.tp .play.on{background:linear-gradient(100deg,#c084fc,#f472b6);box-shadow:0 0 0 4px #d8b4fe,0 10px 24px -6px rgba(168,85,247,.7)}
+@media (prefers-reduced-motion:no-preference){.tp .play:not(.on){animation:playpulse 2.2s ease-in-out infinite}@keyframes playpulse{0%,100%{box-shadow:0 0 0 4px #ff8cc6,0 10px 24px -6px rgba(236,79,151,.8)}50%{box-shadow:0 0 0 10px rgba(255,140,198,.35),0 10px 24px -6px rgba(236,79,151,.8)}}}
+@media(max-width:600px){.tp .play{min-width:112px;height:58px;padding:0 20px 0 14px;font-size:18px}}
 /* stickers */
 .stk{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 6px rgba(120,30,90,.18))}
 .matwrap::before,.matwrap::after{content:"";position:absolute;top:-24px;width:66px;height:66px;background:url(stickers/bow.svg) center/contain no-repeat;pointer-events:none;z-index:4;filter:drop-shadow(0 4px 6px rgba(120,30,90,.22))}
@@ -573,7 +580,7 @@ main .b.red,dialog .b.red{color:#c2185b}
 
 <div class="tp">
   <button class="tb" id="prev" aria-label="Previous 8-count"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3 7 9-7v14z"/></svg></button>
-  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4v16l13-8z"/></svg></button>
+  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4v16l13-8z"/></svg><span class="plbl" id="playLbl">Play</span></button>
   <button class="tb" id="next" aria-label="Next 8-count"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
   <div class="cnt" aria-live="off"><span>8-ct</span><b id="tE">1</b><span>count</span><b class="c" id="tC">1</b><small id="tT">0:00</small></div>
   <div class="tgl">
@@ -927,7 +934,7 @@ function flyTargets(ei,cnt){const r=R(),lv={},fl=r.athletes.filter(a=>FLY.has(a.
   else if(s.type==='pyramid')fs.forEach(a=>lv[a.id]=/load/i.test(s.name)?1:/dismount|release|down/i.test(s.name)?0:a.role==='Top fly'?2.8:a.role==='Mid tier'?1.2:2);
   else if(s.type==='basket')fs.forEach(a=>{lv[a.id]=0})})}return lv}
 /* ---------- skill animations (jumps, flips, baskets, twists) ---------- */
-const POSE={STAND:{lL:-4,lR:4,kL:1,kR:1,aL:-10,aR:10,ka:1,fL:0,fR:0,gL:0,gR:0},V:{aL:-140,aR:140},T:{aL:-90,aR:90},TOE:{lL:-85,lR:85,fL:25,fR:25,aL:-82,aR:82,gL:20,gR:20},PIKE:{lL:-5,lR:5,fL:88,fR:88,aL:-8,aR:8,gL:82,gR:82},TUCK:{lL:-14,lR:14,fL:105,fR:105,kL:.45,kR:.45,aL:-16,aR:16,gL:72,gR:72,ka:.62},HERKIE:{lL:-10,fL:-70,kL:.5,lR:86,aL:-30,aR:170},HURD:{lL:-10,fL:-60,kL:.5,lR:5,fR:88,aL:-8,aR:8,gL:80,gR:80},NINE:{lL:-10,fL:95,kL:.5,lR:5,fR:88,aL:-160,aR:100},EAGLE:{lL:-42,lR:42,aL:-140,aR:140},KICK:{lL:-4,lR:6,fR:150,aL:-140,aR:140},CART:{lL:-38,lR:38,aL:-172,aR:172},HANDS:{lL:-6,lR:6,aL:-176,aR:176},SPLITH:{lL:-6,fL:60,lR:6,fR:-120,aL:-176,aR:176},CRADLE:{lL:-6,lR:6,fL:72,fR:72,aL:-100,aR:100,gL:20,gR:20},CATCH:{lL:-8,lR:8,aL:-14,aR:14,gL:82,gR:82,ka:.82}};
+const POSE={STAND:{lL:-4,lR:4,kL:1,kR:1,aL:-10,aR:10,ka:1,fL:0,fR:0,gL:0,gR:0},V:{aL:-140,aR:140},T:{aL:-90,aR:90},TOE:{lL:-85,lR:85,fL:25,fR:25,aL:-82,aR:82,gL:20,gR:20},PIKE:{lL:-5,lR:5,fL:88,fR:88,aL:-8,aR:8,gL:82,gR:82},TUCK:{lL:-14,lR:14,fL:105,fR:105,kL:.45,kR:.45,aL:-16,aR:16,gL:72,gR:72,ka:.62},HERKIE:{lL:-10,fL:-70,kL:.5,lR:86,aL:-30,aR:170},HURD:{lL:-10,fL:-60,kL:.5,lR:5,fR:88,aL:-8,aR:8,gL:80,gR:80},NINE:{lL:-10,fL:95,kL:.5,lR:5,fR:88,aL:-160,aR:100},EAGLE:{lL:-42,lR:42,aL:-140,aR:140},KICK:{lL:-4,lR:58,fR:140,aL:-140,aR:140},CART:{lL:-38,lR:38,aL:-172,aR:172},HANDS:{lL:-6,lR:6,aL:-176,aR:176},SPLITH:{lL:-6,fL:60,lR:6,fR:-120,aL:-176,aR:176},CRADLE:{lL:-6,lR:6,fL:72,fR:72,aL:-100,aR:100,gL:20,gR:20},CATCH:{lL:-8,lR:8,aL:-14,aR:14,gL:82,gR:82,ka:.82}};
 const PK=['lL','lR','kL','kR','aL','aR','ka','fL','fR','gL','gR'];
 const PSE=[[/clean/i,{lL:-2,lR:2,aL:-4,aR:4}],[/liberty|tick/i,{lL:-2,lR:22,fR:78,kR:.5,aL:-140,aR:140}],[/heel/i,{lL:-2,lR:28,fR:140,aL:-140,aR:150,gR:25}],[/arabesque/i,{lL:-2,lR:8,fR:-88,kR:.95,aL:-92,aR:20,gR:85}],[/scorpion/i,{lL:-2,lR:8,fR:-150,kR:.62,aL:-170,aR:170,gL:-25,gR:-25}],[/bow/i,{lL:-2,lR:70,fR:70,aL:-95,aR:165}],[/needle/i,{lL:-2,lR:6,fR:-172,aL:-10,aR:10,gL:60,gR:60}],[/scale/i,{lL:-2,lR:82,fR:35,aL:-140,aR:95}],[/awesome/i,{lL:-2,lR:2,aL:-35,aR:160,ka:1}],[/cupie/i,{lL:-2,lR:2,aL:-150,aR:150}],[/toe touch/i,{lL:-85,lR:85,aL:-82,aR:82}],[/high v/i,{aL:-140,aR:140}]];
 const ARMS=[[/high v/i,{aL:-140,aR:140}],[/low v/i,{aL:-35,aR:35}],[/broken t/i,{aL:-90,aR:90,ka:.55}],[/\bt\b|t motion/i,{aL:-90,aR:90}],[/low touchdown/i,{aL:-2,aR:2}],[/touchdown/i,{aL:-178,aR:178}],[/punch/i,{aL:-40,aR:178,ka:1}],[/clasp/i,{aL:-12,aR:12,ka:.45}],[/dagger/i,{aL:-8,aR:8,ka:.5}],[/candle|bucket/i,{aL:-22,aR:22,ka:.5}],[/\bk\b|k motion/i,{aL:35,aR:135}],[/\bl\b|l motion/i,{aL:-90,aR:178}],[/diagonal/i,{aL:-45,aR:135}],[/hip/i,{aL:-45,aR:45,ka:.45}],[/hit/i,{aL:-140,aR:140}]];
@@ -938,22 +945,29 @@ const mixPose=(n,p)=>{const o={},t=POSE[n]||{};PK.forEach(k=>{const a=POSE.STAND
 const arc=(k,h)=>h*Math.sin(Math.PI*k),sm=k=>k*k*(3-2*k),win=(k,a,b)=>clamp((k-a)/(b-a),0,1),TAU=Math.PI*2;
 const JUMPP=[[/toe touch/i,'TOE'],[/hurdler/i,'HURD'],[/pike/i,'PIKE'],[/herkie/i,'HERKIE'],[/tuck/i,'TUCK'],[/nine/i,'NINE'],[/eagle/i,'EAGLE']];
 const BK=[0,-1],FR=[0,1],SIDE=[-1,0];
-const TUM=[[/round off back handspring/i,{T:3.2,rob:1}],[/cartwheel/i,{T:2,r:1,hv:SIDE,side:1,y:0,p:'CART',hands:1}],[/round off/i,{T:2,r:1,hv:SIDE,side:1,y:0,p:'HANDS',hands:1}],[/back walkover/i,{T:3,r:1,hv:BK,y:0,p:'SPLITH',hands:1}],[/front walkover/i,{T:3,r:1,hv:FR,y:0,p:'SPLITH',hands:1}],[/back handspring/i,{T:2,r:1,hv:BK,y:0,p:'HANDS',hands:1}],[/double full/i,{T:2.5,r:1,hv:BK,y:5.5,tw:2,p:'V'}],[/full/i,{T:2,r:1,hv:BK,y:5,tw:1,p:'V'}],[/layout/i,{T:2,r:1,hv:BK,y:4.8,p:'V'}],[/punch front|front tuck|front/i,{T:2,r:1,hv:FR,y:4.5,p:'TUCK'}],[/tuck/i,{T:2,r:1,hv:BK,y:4.5,p:'TUCK'}],[/whip/i,{T:2,r:1,hv:BK,y:2.6,p:'V'}],[/flip|salto|aerial/i,{T:2,r:1,hv:BK,y:4,p:'TUCK'}]];
+const TUM=[[/round off back handspring/i,{T:3,rob:1}],[/cartwheel/i,{T:2,k:'wheel',hv:SIDE,side:1,p:'CART'}],[/round off/i,{T:2,k:'wheel',hv:SIDE,side:1,p:'HANDS'}],[/back walkover/i,{T:3,k:'walk',hv:BK,p:'SPLITH'}],[/front walkover/i,{T:3,k:'walk',hv:FR,p:'SPLITH'}],[/back handspring/i,{T:2,k:'hand',hv:BK,p:'HANDS'}],[/double full/i,{T:2.5,k:'air',hv:BK,y:4.2,tw:2,p:'V'}],[/full/i,{T:2.5,k:'air',hv:BK,y:3.8,tw:1,p:'V'}],[/layout/i,{T:2.5,k:'air',hv:BK,y:3.6,p:'V'}],[/punch front|front tuck|front/i,{T:2.5,k:'air',hv:FR,y:3.4,p:'TUCK'}],[/tuck/i,{T:2.5,k:'air',hv:BK,y:3.4,p:'TUCK'}],[/whip/i,{T:2,k:'air',hv:BK,y:2.2,p:'V'}],[/flip|salto|aerial/i,{T:2.5,k:'air',hv:BK,y:3.4,p:'TUCK'}]];
+
 
 const jumpPose=n=>{for(const [re,v] of JUMPP)if(re.test(n))return v;return 'V'};
 function motDef(s,a){const n=s.name||'',d=Math.max(1,s.dur||1),fly=FLY.has(a.role);
  if(s.type==='jump'){if(/back handspring|bhs/i.test(n)){const jp=jumpPose(n);return {T:Math.max(d,3),f:k=>{if(k<.45){const q=k/.45;return {y:arc(q,3),pose:mixPose(jp,Math.sin(Math.PI*q)**.6)}}const q=(k-.45)/.55;return {r:TAU*sm(q),hv:BK,pose:mixPose('HANDS',1)}}}}
   const jp=jumpPose(n);return {T:Math.max(d,1.5),f:k=>({y:arc(k,3),pose:mixPose(jp,Math.sin(Math.PI*k)**.6)})}}
- if(s.type==='tumble'){let m={T:2,r:1,hv:BK,y:3,p:'TUCK'};for(const [re,v] of TUM)if(re.test(n)){m=v;break}
-  if(m.rob)return {T:Math.max(d,m.T),f:k=>{if(k<.42){const q=k/.42;return {r:TAU*sm(q),hv:SIDE,side:1,pose:mixPose('HANDS',Math.sin(Math.PI*q)**.4),hands:1}}const q=(k-.42)/.58;return {r:TAU*sm(q),hv:BK,pose:mixPose('HANDS',Math.sin(Math.PI*q)**.4),hands:1}}};
-  return {T:Math.max(d,m.T),f:k=>({y:arc(k,m.y),r:m.r*TAU*sm(k),hv:m.hv,tw:(m.tw||0)*TAU*sm(win(k,.15,.85)),pose:mixPose(m.p,Math.sin(Math.PI*k)**(m.p==='TUCK'?1:.4)),hands:m.hands,side:m.side})}}
+ if(s.type==='tumble'){let m={T:2.5,k:'air',hv:BK,y:3.4,p:'TUCK'};for(const [re,v] of TUM)if(re.test(n)){m=v;break}const T=Math.max(d,m.T);
+  const hand=q=>({r:TAU*sm(q),hv:BK,pose:mixPose('HANDS',Math.min(1,q*4,(1-q)*4)),y:arc(q,.8),hands:1});
+  if(m.rob)return {T,f:k=>{if(k<.42){const q=win(k,.04,.42);return {r:TAU*sm(q),hv:SIDE,side:1,pose:mixPose('HANDS',Math.min(1,q*4,(1-q)*4)),hands:1}}if(k<.9)return hand(win(k,.42,.9));return {dip:Math.sin(Math.PI*win(k,.9,1))*.6,pose:mixPose('T',1-win(k,.9,1))}}};
+  if(m.k==='wheel')return {T,f:k=>{const q=win(k,.06,.94);return {r:TAU*sm(q),hv:m.hv,side:1,pose:mixPose(m.p,Math.min(1,q*4,(1-q)*4)),hands:1}}};
+  if(m.k==='walk')return {T,f:k=>{const q=win(k,.1,.9);return {r:TAU*sm(q),hv:m.hv,pose:mixPose(m.p,Math.min(1,q*3,(1-q)*3)),hands:1}}};
+  if(m.k==='hand')return {T,f:k=>{if(k<.2){const q=k/.2;return {dip:Math.sin(Math.PI*q)*.8,pose:poseOf({aL:-20,aR:20,gL:70,gR:70},Math.sin(Math.PI*q))}}if(k<.86)return hand(win(k,.2,.86));return {dip:Math.sin(Math.PI*win(k,.86,1))*.6,pose:mixPose('T',1-win(k,.86,1))}}};
+  return {T,f:k=>{const a=.24,b=.8;if(k<a){const q=k/a;return {dip:Math.sin(Math.PI*q)*.9,pose:mixPose('V',sm(q))}}
+   if(k<b){const q=(k-a)/(b-a);return {y:arc(q,m.y),r:TAU*sm(win(q,.08,.92)),hv:m.hv,tw:(m.tw||0)*TAU*sm(win(q,.2,.85)),pose:m.p==='TUCK'?mixPose('TUCK',Math.sin(Math.PI*win(q,.05,.95))**.7):mixPose('V',1)}}
+   const q=(k-b)/(1-b);return {dip:Math.sin(Math.PI*q)*.7,pose:mixPose('T',1-q)}}}}
  if(s.type==='basket'){const T=Math.max(d,3);
   if(!fly)return {T,f:k=>k<.14?{pose:mixPose('STAND',0),dip:Math.sin(Math.PI*k/.14*.5)}:k<.32?{pose:mixPose('V',win(k,.14,.3)),dip:1-win(k,.14,.24)}:k<.62?{pose:mixPose('V',1)}:k<.92?{pose:mixPose('CATCH',win(k,.62,.7))}:{pose:mixPose('CATCH',1-win(k,.92,1))}};
   const kick=/kick/i.test(n),tw=/double/i.test(n)?2:/full|single/i.test(n)?1:0,flip=/back tuck|layout|back full|flip|tuck basket/i.test(n),tuck=/tuck/i.test(n),ball=/ball/i.test(n),jp=/toe touch/i.test(n)?'TOE':/pike/i.test(n)?'PIKE':ball?'EAGLE':'V',hl=hft(.5),cH=3.3;
   return {T,f:k=>{if(k<.12){const q=k/.12;return {absY:hl-.5*Math.sin(Math.PI*q),pose:mixPose('STAND',0)}}
    if(k<.68){const q=(k-.12)/.56,y=hl+(cH-hl)*q+arc(q,9.5);let pose,r=0,t2=0;
     if(flip){r=TAU*sm(win(q,.12,.88));pose=mixPose(tuck?'TUCK':'V',Math.sin(Math.PI*win(q,.05,.95))**.6);t2=tw*TAU*sm(win(q,.2,.85))}
-    else if(kick){pose=q<.45?mixPose('KICK',Math.sin(Math.PI*win(q,.05,.45))**.6):mixPose('V',1-win(q,.85,1));t2=tw*TAU*sm(win(q,.45,.9))}
+    else if(kick){const kp=Math.min(win(q,.06,.18),1-win(q,.36,.46));pose=q<.46?mixPose('KICK',kp):mixPose('V',1-win(q,.85,1));t2=tw*TAU*sm(win(q,.48,.9))}
     else if(ball){pose=q<.35?mixPose('TUCK',Math.sin(Math.PI*win(q,.02,.35))):mixPose('EAGLE',Math.sin(Math.PI*win(q,.35,.8))**.6)}
     else{pose=mixPose(jp,Math.sin(Math.PI*q)**.6);t2=tw*TAU*sm(win(q,.2,.85))}
     return {absY:y,r,hv:BK,tw:t2,pose}}
@@ -1307,9 +1321,9 @@ function OUT(){const c=AC();if(!A.out){A.out=c.createGain();A.out.connect(c.dest
 let playWall=0;
 function play(){const ctx=AC();playWall=performance.now();try{ctx.resume&&ctx.resume()}catch(e){}if(soloNode){try{soloNode.stop()}catch(_){}soloNode=null}S.playing=true;P.startCtx=ctx.currentTime+.06;P.startT=Math.max(0,S.t);P.loopEi=S.ei;P.vkey=null;P.lsrc=S.view?[]:activeLayers().map(([l,b])=>schedLayer(ctx,l,b,P.startT,P.startCtx,S.rate,OUT())).filter(Boolean);
  if(A.buf&&P.startT<A.buf.duration){const s=ctx.createBufferSource();s.buffer=A.buf;s.playbackRate.value=S.rate;s.connect(OUT());s.start(P.startCtx,P.startT);P.src=s}
- P.next=Math.ceil(countAt(P.startT)-1e-6);P.lastEi=-1;$('#playIco').innerHTML='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';$('#play').setAttribute('aria-label','Pause');cancelAnimationFrame(P.raf);P.raf=requestAnimationFrame(tick)}
+ P.next=Math.ceil(countAt(P.startT)-1e-6);P.lastEi=-1;$('#playIco').innerHTML='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';$('#play').setAttribute('aria-label','Pause');$('#playLbl').textContent='Pause';$('#play').classList.add('on');cancelAnimationFrame(P.raf);P.raf=requestAnimationFrame(tick)}
 function stopSrc(){if(P.src){try{P.src.stop()}catch(e){}P.src.disconnect();P.src=null}(P.lsrc||[]).forEach(x=>{try{x.stop()}catch(e){}});P.lsrc=[]}
-function pause(){stopSrc();S.playing=false;cancelAnimationFrame(P.raf);S.ei=eightAt(S.t);$('#playIco').innerHTML='<path d="M7 4v16l13-8z"/>';$('#play').setAttribute('aria-label','Play');$('#banner').innerHTML='';drawMat();renderStrip();renderSide();renderTransport();if(S.tab==='music')renderMusic();if(REC.on)stopRec()}
+function pause(){stopSrc();S.playing=false;cancelAnimationFrame(P.raf);S.ei=eightAt(S.t);$('#playIco').innerHTML='<path d="M7 4v16l13-8z"/>';$('#play').setAttribute('aria-label','Play');$('#playLbl').textContent='Play';$('#play').classList.remove('on');$('#banner').innerHTML='';drawMat();renderStrip();renderSide();renderTransport();if(S.tab==='music')renderMusic();if(REC.on)stopRec()}
 function restart(){stopSrc();cancelAnimationFrame(P.raf);play()}
 function click(at,accent){const c=AC(),o=c.createOscillator(),g=c.createGain();o.frequency.value=accent?1600:1000;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(accent?.5:.3,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+.06);o.connect(g);g.connect(OUT());o.start(at);o.stop(at+.08)}
 function tick(){const ctx=AC(),r=R();let t=P.startT+Math.max(0,ctx.currentTime-P.startCtx)*S.rate;
