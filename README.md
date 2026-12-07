@@ -1,5 +1,7 @@
-# BowCount: cheer choreography website
+# BowCount
 
-A website for cheer coaches: formations on the mat, skills on every count, music editing, count sheets, routine length and mat size. Coaches make their own accounts. Their routines and music are saved in the cloud and open on any phone, tablet or computer. Share links let athletes and parents view a routine with no account.
+A cheer choreography website for coaches. Plan formations on the mat, place skills on every 8-count, edit routine music, and print count sheets. Coaches make their own accounts, routines are saved in the cloud, and share links let athletes and parents view a routine without signing up. It works offline and can be added to your home screen like an app.
 
-It also works offline once loaded, and people can add it to their home screen like an app.
+**Use it here: [bowcount.netlify.app](https://bowcount.netlify.app)**
+
+Built by Lumi Lee · [github.com/lumieexy](https://github.com/lumieexy)
