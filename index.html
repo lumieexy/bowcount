@@ -191,6 +191,15 @@ input[type=range]{accent-color:var(--pri)}
 .ec i{font-style:normal;font-size:12px;color:var(--mute)}
 .ec.on{background:var(--pri);border-color:var(--pri);color:#fff}.ec.on small,.ec.on i{color:rgba(255,255,255,.85)}
 .ec.add{align-items:center;justify-content:center;font-weight:700;border-style:dashed;background:none}
+.secbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px}
+.secchip{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:700}
+.secchip button{min-height:38px;border:0;background:none;padding:0 4px 0 14px;font:inherit;color:inherit;cursor:pointer}
+.secchip button:disabled{opacity:.45;cursor:default}
+.secchip button small{font-weight:400;color:var(--mute)}
+.secchip [data-secdel]{padding:0 12px 0 4px}
+.secchip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.secchip.on small{color:rgba(255,255,255,.85)}
+#secNew{flex:1 1 180px;width:auto;min-height:38px;font-size:14px}
 .side{background:var(--card);border-radius:24px;padding:18px;border:1.5px solid var(--line)}
 .ehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ehead h2{font-size:32px}
@@ -411,6 +420,7 @@ main .b.red,dialog .b.red{color:#c2185b}
           </div>
           <div class="recrow"><button type="button" class="b red" id="recBtn">● Record video</button><select class="b sm" id="recFrom" aria-label="Record from"><option value="start">From the start</option><option value="eight">From this 8-count</option></select><select class="b sm" id="recRes" aria-label="Video size"><option value="720">Landscape 720p</option><option value="1080">Landscape 1080p</option><option value="v">Phone (vertical)</option></select><span class="help" id="recInfo">Records the 3D view from this angle with your music and saves the video to this device.</span></div>
         </div>
+        <div class="secbar" id="secBar" aria-label="Sections"></div>
         <div class="strip" id="strip"></div>
         <p class="note">Drag athletes to set where they are on count 1 of each 8-count. Turn on Multi-select to move a group together.</p>
       </div>
@@ -419,7 +429,7 @@ main .b.red,dialog .b.red{color:#c2185b}
           <div class="row eo"><button class="b sm" id="eLeft" aria-label="Move 8-count earlier">◀</button><button class="b sm" id="eRight" aria-label="Move 8-count later">▶</button><button class="b sm" id="eDel">Delete</button></div>
         </div>
         <div class="two" style="margin-bottom:10px">
-          <label><span class="help">Section</span><input class="in eoi" id="eNote" placeholder="e.g. Stunt sequence"></label>
+          <label><span class="help">Section</span><select class="in eoi" id="eNote" aria-label="Section for this 8-count"></select></label>
           <label><span class="help">Move to next formation on</span>
             <select class="in eoi" id="eMove"><option value="0">No travel</option><option value="2">Counts 7–8</option><option value="4">Counts 5–8</option><option value="6">Counts 3–8</option><option value="8">Counts 1–8</option></select></label>
         </div>
@@ -819,7 +829,7 @@ const cleanTr=t=>!t||typeof t!=='object'?null:t.m==='next'?{m:'next'}:t.m==='dir
 const lookOf=a=>a.look?cleanLook(a.look):LOOK0;
 function normR(r){
  r.id=String(r.id||uid());r.name=String(r.name||'Routine');r.bpm=clamp(+r.bpm||144,40,240);r.offset=Math.max(0,+r.offset||0);
- r.startCount=clamp(parseInt(r.startCount)||1,1,8);r.layers=(Array.isArray(r.layers)?r.layers:[]).slice(0,8).map(l=>({id:String(l.id||uid()),name:String(l.name||'Layer').slice(0,40),start:Math.max(0,+l.start||0),in:Math.max(0,+l.in||0),out:l.out==null||!isFinite(+l.out)?null:Math.max(0,+l.out),vol:clamp(isFinite(+l.vol)?+l.vol:1,0,1.5),mute:!!l.mute,fadeIn:clamp(+l.fadeIn||0,0,10),fadeOut:clamp(+l.fadeOut||0,0,10),dur:Math.max(0,+l.dur||0),ext:/^[a-z0-9]{2,5}$/.test(l.ext||'')?l.ext:'mp3',asset:/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(l.asset||'')?l.asset:''}));r.mat={cols:clamp(parseInt(r.mat&&r.mat.cols)||9,1,20),rows:clamp(parseInt(r.mat&&r.mat.rows)||7,2,14)};r.musicName=String(r.musicName||'');r.musicAsset=/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(r.musicAsset||'')?r.musicAsset:'';r.musicDirty=!!r.musicDirty;
+ r.startCount=clamp(parseInt(r.startCount)||1,1,8);r.layers=(Array.isArray(r.layers)?r.layers:[]).slice(0,8).map(l=>({id:String(l.id||uid()),name:String(l.name||'Layer').slice(0,40),start:Math.max(0,+l.start||0),in:Math.max(0,+l.in||0),out:l.out==null||!isFinite(+l.out)?null:Math.max(0,+l.out),vol:clamp(isFinite(+l.vol)?+l.vol:1,0,1.5),mute:!!l.mute,fadeIn:clamp(+l.fadeIn||0,0,10),fadeOut:clamp(+l.fadeOut||0,0,10),dur:Math.max(0,+l.dur||0),ext:/^[a-z0-9]{2,5}$/.test(l.ext||'')?l.ext:'mp3',asset:/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(l.asset||'')?l.asset:''}));r.mat={cols:clamp(parseInt(r.mat&&r.mat.cols)||9,1,20),rows:clamp(parseInt(r.mat&&r.mat.rows)||7,2,14)};r.musicName=String(r.musicName||'');r.musicAsset=/^([0-9a-f-]{36}\/[A-Za-z0-9._-]{1,120}|[A-Za-z0-9_-]{8,64})$/.test(r.musicAsset||'')?r.musicAsset:'';r.musicDirty=!!r.musicDirty;r.sections=(Array.isArray(r.sections)?r.sections:[]).map(s=>String(s).trim().slice(0,24)).filter((s,i,a)=>s&&a.indexOf(s)===i).slice(0,12);
  r.share=r.share&&/^[a-z0-9]{12,40}$/.test(r.share.id||'')?{id:r.share.id,live:r.share.live!==false,src:String(r.share.src||''),path:String(r.share.path||''),url:okUrl(r.share.url)?r.share.url:''}:null;
  const seenB={};r.athletes=(r.athletes||[]).map((a,i)=>({id:String(a.id||uid()),name:String(a.name||`Athlete ${i+1}`),color:okColor(a.color)?a.color:PAL[i%PAL.length],role:a.role==='Base'?((seenB[a.group||'x'+i]=(seenB[a.group||'x'+i]||0)+1)===1?'Main base':'Side base'):ROLES.includes(a.role)?a.role:'Flex',group:clamp(parseInt(a.group)||0,0,99),...(a.look?{look:cleanLook(a.look)}:{})}));
  if(!Array.isArray(r.eights)||!r.eights.length)r.eights=[blankEight(PRESETS.lines.fn(r.athletes))];
@@ -1162,7 +1172,7 @@ $('#t3d').addEventListener('click',()=>{lib.ui.view3d=!lib.ui.view3d;save();rend
 $('#camR').addEventListener('input',e=>{lib.ui.cam=+e.target.value;drawMat()});$('#camR').addEventListener('change',()=>save());
 
 /* ---------- strip & side ---------- */
-function renderStrip(){const r=R();$('#strip').innerHTML=r.eights.map((e,i)=>`<button class="ec${i===S.ei?' on':''}" data-ei="${i}"><b>${i+1}</b><small>${esc(e.note||'8-count')}</small><i>${e.skills.length?e.skills.length+(e.skills.length>1?' skills':' skill'):'—'}</i></button>`).join('')+`<button class="ec add eo" id="addEight">+ Add</button>`;
+function renderStrip(){const r=R();renderSections();$('#strip').innerHTML=r.eights.map((e,i)=>`<button class="ec${i===S.ei?' on':''}" data-ei="${i}"><b>${i+1}</b><small>${esc(e.note||'8-count')}</small><i>${e.skills.length?e.skills.length+(e.skills.length>1?' skills':' skill'):'—'}</i></button>`).join('')+`<button class="ec add eo" id="addEight">+ Add</button>`;
  const on=$('#strip .on');if(on){const s=$('#strip');const l=on.offsetLeft-s.offsetLeft;if(l<s.scrollLeft||l+on.offsetWidth>s.scrollLeft+s.clientWidth)s.scrollLeft=l-16}}
 function whoLabel(w){const r=R();if(!w.length)return '';if(w.length===r.athletes.length)return 'All';
  const gs=[...new Set(r.athletes.map(a=>a.group).filter(g=>g>0))];for(const g of gs){const m=r.athletes.filter(a=>a.group===g).map(a=>a.id);if(m.length===w.length&&m.every(x=>w.includes(x)))return 'Group '+g}
@@ -1170,7 +1180,7 @@ function whoLabel(w){const r=R();if(!w.length)return '';if(w.length===r.athletes
  {const f=r.athletes.filter(a=>FLY.has(a.role)).map(a=>a.id);if(f.length&&f.length===w.length&&f.every(x=>w.includes(x)))return 'All flyers';const b=r.athletes.filter(a=>BASES.has(a.role)).map(a=>a.id);if(b.length&&b.length===w.length&&b.every(x=>w.includes(x)))return 'All bases'}
  const n=w.map(i=>r.athletes.find(a=>a.id===i)).filter(Boolean).map(a=>a.name);return n.length<=2?n.join(', '):n.length+' athletes'}
 function chip(s){const t=TYPES[s.type]||TYPES.cue,w=whoLabel(s.who);return `<button class="sk" data-sk="${esc(s.id)}" style="--c:${t.c}" title="${esc(t.l+(s.note?' — '+s.note:''))}"><i></i>${esc(s.name)}${w||s.dur>1?`<em>${esc(w)}${s.dur>1?' · '+s.dur+' cts':''}</em>`:''}</button>`}
-function renderSide(cnt){const r=R(),e=r.eights[S.ei];$('#eTitle').textContent=`8-count ${S.ei+1}`;if(document.activeElement!==$('#eNote'))$('#eNote').value=e.note;$('#eMove').value=String(e.move);
+function renderSide(cnt){const r=R(),e=r.eights[S.ei];$('#eTitle').textContent=`8-count ${S.ei+1}`;renderNoteOpts(r,e);$('#eMove').value=String(e.move);
  $('#eLeft').disabled=S.ei===0;$('#eRight').disabled=S.ei===r.eights.length-1;$('#eDel').disabled=r.eights.length<2;
  let h='';for(let c=1;c<=8;c++){const ss=e.skills.filter(s=>s.c===c);const pre=S.ei===0&&c<r.startCount;const cont=e.skills.filter(s=>s.c<c&&s.c+s.dur>c).map(s=>`<span class="contk" style="--c:${(TYPES[s.type]||TYPES.cue).c}">↳ ${esc(s.name)}</span>`).join('');h+=`<div class="crow${cnt===c?' now':''}${pre?' pre':''}" data-ei="${S.ei}" data-c="${c}"${pre?' title="Before the routine starts"':''}><span class="cn">${c}</span><div class="chips" data-ei="${S.ei}">${ss.map(chip).join('')}${cont}${ss.length||cont?'':(pre?'<span class="empty">Before the start</span>':'<span class="empty">—</span>')}</div><button class="b add eo" data-add="${c}" aria-label="Add skill on count ${c}">+</button></div>`}
  $('#skills').innerHTML=h}
@@ -1247,6 +1257,13 @@ $('#tMirror').addEventListener('click',()=>{const r=R(),pos=r.eights[S.ei].pos,i
 [['#tSnap','snap'],['#tPaths','paths'],['#tNames','names']].forEach(([s,k])=>$(s).addEventListener('click',()=>{lib.ui[k]=!lib.ui[k];save();renderTop();drawMat()}));
 $('#hideFlag').addEventListener('click',()=>{lib.ui.flagOff=true;save();renderTop()});
 $('#strip').addEventListener('click',e=>{if(e.target.closest('#addEight')){addEight();return}const b=e.target.closest('[data-ei]');if(b)goEight(+b.dataset.ei)});
+/* sections: coach-named per routine; an 8-count's section is its note */
+function renderSections(){const r=R(),bar=$('#secBar');if(!bar)return;const cur=r.eights[S.ei]&&r.eights[S.ei].note;
+ bar.innerHTML=r.sections.map(n=>{const k=r.eights.filter(e=>e.note===n).length;return `<span class="secchip${cur===n?' on':''}"><button type="button" data-go="${esc(n)}"${k?'':' disabled'}>${esc(n)} <small>${k?k+' count'+(k>1?'s':''):'empty'}</small></button><button type="button" class="eo" data-secdel="${esc(n)}" aria-label="Remove section ${esc(n)}">×</button></span>`}).join('')+`<input class="in eo" id="secNew" maxlength="24" placeholder="New section, e.g. Tumbling" aria-label="New section name"><button type="button" class="b sm eo" id="secAdd">Add section</button>`}
+function renderNoteOpts(r,e){const sel=$('#eNote');if(document.activeElement===sel)return;const names=!e.note||r.sections.includes(e.note)?r.sections:[...r.sections,e.note];sel.innerHTML='<option value="">No section</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');sel.value=e.note||''}
+function addSection(){const n=($('#secNew').value||'').trim().slice(0,24),r=R();if(!n)return;if(r.sections.includes(n)){toast('"'+n+'" is already a section');return}if(r.sections.length>=12){toast('Up to 12 sections per routine');return}change(()=>{R().sections.push(n)})}
+$('#secBar').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const i=R().eights.findIndex(x=>x.note===g.dataset.go);if(i>=0)goEight(i);return}const d=e.target.closest('[data-secdel]');if(d){const n=d.dataset.secdel;change(()=>{const r=R();r.sections=r.sections.filter(x=>x!==n);r.eights.forEach(x=>{if(x.note===n)x.note=''})});return}if(e.target.closest('#secAdd'))addSection()});
+$('#secBar').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='secNew'){e.preventDefault();addSection()}});
 function addEight(){const r=R();change(()=>{r.eights.splice(S.ei+1,0,blankEight(r.eights[S.ei].pos));S.ei++});S.t=startOf(S.ei);renderTransport(1);toast('8-count added (copied the current formation)')}
 $('#skills').addEventListener('click',e=>{if(DRG.block)return;const a=e.target.closest('[data-add]');if(a){openSkill(S.ei,+a.dataset.add);return}const k=e.target.closest('[data-sk]');if(k)openSkill(S.ei,1,k.dataset.sk)});
 $('#eNote').addEventListener('change',e=>change(()=>{R().eights[S.ei].note=e.target.value.trim()}));
