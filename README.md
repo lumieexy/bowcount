@@ -2,10 +2,26 @@
   <img src="brand/bowcount-logo.png" alt="BowCount logo" width="320">
 </p>
 
-# BowCount
+<p align="center">
+  Cheer choreography for coaches: plan formations, place skills on every 8-count, edit the music and print count sheets.
+</p>
 
-A cheer choreography website for coaches. Plan formations on the mat, place skills on every 8-count, edit routine music, and print count sheets. Coaches make their own accounts, routines are saved in the cloud, and share links let athletes and parents view a routine without signing up. It works offline and can be added to your home screen like an app.
+<p align="center">
+  <a href="https://bowcount.netlify.app"><b>Open BowCount →</b></a>
+</p>
 
-**Use it here: [bowcount.netlify.app](https://bowcount.netlify.app)**
+---
 
-Built by Lumi Lee · [github.com/lumieexy](https://github.com/lumieexy)
+## How to use
+
+1. **Open** [bowcount.netlify.app](https://bowcount.netlify.app).
+2. **Create an account** to save routines online, or continue without one to try it out.
+3. **Build your routine** count by count: place athletes on the mat and add skills to each 8-count.
+4. **Add your music** and trim, fade or change its speed to fit the routine.
+5. **Share or print:** send a share link so athletes and parents can view the routine without signing up, or print the count sheet.
+
+**Tip:** add it to your home screen to use it like an app, even offline.
+
+---
+
+<p align="center">Made by Lumi Lee · <a href="https://github.com/lumieexy">github.com/lumieexy</a></p>
