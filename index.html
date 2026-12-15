@@ -667,6 +667,7 @@ main .b.red,dialog .b.red{color:#c2185b}
     <p class="help">Signing out removes your routines from this device. They stay safe in your account.</p>
     <div class="dact"><button type="button" class="b red" id="acOutBtn">Sign out</button><span class="sp"></span><button type="button" class="b" id="acClose">Close</button></div>
   </div>
+  <p class="help"><a href="terms.html">Terms and music rules</a> · <a href="privacy.html">Privacy policy</a></p>
 </form></dialog>
 
 <section class="authpage" id="authPage" hidden aria-label="Sign in to BowCount">
@@ -703,6 +704,7 @@ main .b.red,dialog .b.red{color:#c2185b}
       <div class="author"><span>or</span></div>
       <button type="button" class="b wide" id="auSkip">Continue without an account</button>
       <p class="help" style="text-align:center;margin:8px 0 0">Without an account, routines are saved on this device only.</p>
+      <p class="help" style="text-align:center;margin:8px 0 0">By using BowCount you agree to the <a href="terms.html">terms and music rules</a> and <a href="privacy.html">privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -1875,7 +1877,7 @@ function renderShare(){const r=R(),box=$('#shareBox');if(S.tab!=='setup')return;
  $('#syncInfo').textContent=s;$('#upNow').hidden=!(C.canUpload()&&A.buf&&r.musicDirty&&!A.upState);$('#signInBtn').hidden=!sb||!!user;
  if(S.view){box.innerHTML='';return}
  if(!C.canShare()){box.innerHTML='<p class="note">Sign in to make share links. You can still save a routine file and send it.</p>';return}
- if(!r.share){box.innerHTML='<p class="note">Make a link to a read-only copy of this routine, music included. Anyone with the link can open it on their phone or computer, no account needed, even when your device is off.</p><button class="b on" id="shMake">Create share link</button>';return}
+ if(!r.share){box.innerHTML='<p class="note">Make a link to a read-only copy of this routine, music included. Anyone with the link can open it on their phone or computer, no account needed, even when your device is off. Only share music you have the right to share: see the <a href="terms.html">music rules</a>.</p><button class="b on" id="shMake">Create share link</button>';return}
  box.innerHTML=`<div class="link"><input class="in" id="shLink" readonly value="${esc(shareLink(r.share.id))}" aria-label="Share link"><button class="b on" id="shCopy">Copy link</button></div><div class="row" style="margin-top:10px"><button class="b sm${r.share.live?' on':''}" id="shLive" aria-pressed="${r.share.live}">Auto-update as I edit</button><button class="b sm" id="shNow">Update now</button><button class="b sm" id="shStop">Stop sharing</button></div><p class="note">Anyone with this link can view the routine and save their own copy. Stop sharing turns the link off.</p>`}
 async function createShare(){const r=R();if(!C.canShare()||S.view)return;$('#shareBox').innerHTML='<p class="note">Making your link…</p>';
  try{if(A.buf&&(r.musicDirty||!r.musicAsset))await uploadMusic(r.id);r.share={id:uid()+uid(),live:true,src:'',path:'',url:''};await writeShare(r);save();toast('Share link ready')}catch(e){r.share=null;toast('Could not create the link. Check your connection and try again.')}renderShare()}
@@ -1890,7 +1892,7 @@ $('#shareBox').addEventListener('click',async e=>{const r=R(),id=e.target.id;if(
 function renderViewBar(){const v=$('#viewBar');document.body.classList.toggle('viewing',!!S.view);if(!S.view){v.hidden=true;return}v.hidden=false;
  if(S.view.err){v.innerHTML=`<span>${S.view.err==='gone'?'This routine is no longer shared.':'Could not open this shared routine. Check your connection, or ask the coach for a new link.'}</span><button class="b" id="vClose">Close</button>`;return}
  if(!VR){v.innerHTML='<span>Opening the shared routine…</span><button class="b" id="vClose">Cancel</button>';return}
- v.innerHTML=`<span>Shared routine: ${esc(VR.name)}. Read-only, and it updates when the coach makes changes.</span><button class="b on" id="vCopy">Save a copy</button>${dl?'<button class="b" id="vFile">Save file</button>':''}<button class="b" id="vClose">Close</button>`}
+ v.innerHTML=`<span>Shared routine: ${esc(VR.name)}. Read-only, and it updates when the coach makes changes. <a href="terms.html#report" style="color:inherit">Report a copyright problem</a></span><button class="b on" id="vCopy">Save a copy</button>${dl?'<button class="b" id="vFile">Save file</button>':''}<button class="b" id="vClose">Close</button>`}
 $('#viewBar').addEventListener('click',e=>{const id=e.target.id;if(id==='vClose')closeView();if(id==='vCopy')saveCopy();if(id==='vFile')saveFile()});
 function openShare(sid){if(S.view&&S.view.iv)clearInterval(S.view.iv);if(S.playing)pause();S.view={sid};VR=null;renderViewBar();
  if(!C.canView()){S.view.err=true;renderViewBar();return}
