@@ -15,8 +15,7 @@ jobs:
         # Legacy anon key from Project Settings > API Keys (public by design).
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://xcqrtamlrzvcjodtlzec.supabase.co/rest/v1/" \
-            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjcXJ0YW1scnp2Y2pvZHRsemVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDAzOTcsImV4cCI6MjExMTY3NjM5N30.G0Tv-EZPFwCn-agEYiODmpFd0KWr-Mwlo9qbbVT6DDM" \
-            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjcXJ0YW1scnp2Y2pvZHRsemVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDAzOTcsImV4cCI6MjExMTY3NjM5N30.G0Tv-EZPFwCn-agEYiODmpFd0KWr-Mwlo9qbbVT6DDM")
+            "https://xcqrtamlrzvcjodtlzec.supabase.co/auth/v1/health" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjcXJ0YW1scnp2Y2pvZHRsemVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDAzOTcsImV4cCI6MjExMTY3NjM5N30.G0Tv-EZPFwCn-agEYiODmpFd0KWr-Mwlo9qbbVT6DDM")
           echo "HTTP $status"
           test "$status" -lt 400
