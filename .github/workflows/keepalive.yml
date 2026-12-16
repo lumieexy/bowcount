@@ -12,10 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping the Supabase REST API
-        # This is the same publishable key the site already ships in config.js.
+        # Legacy anon key from Project Settings > API Keys (public by design).
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" \
             "https://xcqrtamlrzvcjodtlzec.supabase.co/rest/v1/" \
-            -H "apikey: sb_publishable_sBS--1W7OkuvveoKjrFFCg_iRKwlIKD")
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjcXJ0YW1scnp2Y2pvZHRsemVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDAzOTcsImV4cCI6MjExMTY3NjM5N30.G0Tv-EZPFwCn-agEYiODmpFd0KWr-Mwlo9qbbVT6DDM" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjcXJ0YW1scnp2Y2pvZHRsemVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDAzOTcsImV4cCI6MjExMTY3NjM5N30.G0Tv-EZPFwCn-agEYiODmpFd0KWr-Mwlo9qbbVT6DDM")
           echo "HTTP $status"
           test "$status" -lt 400
